@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Calculator — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body data-page="tools">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Tools</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="../admin/index.html" class="admin-nav-item"><span>📊</span> Dashboard</a>
+        <a href="../admin/products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="../admin/orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="calculator.html" class="admin-nav-item active"><span>🧮</span> Profit Calculator</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">🧮 Profit Calculator</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Calculate real profit after all Indian business costs.</p>
+        </div>
+      </header>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-xl);">
+        <!-- Input Section -->
+        <div class="admin-card">
+          <h3 style="margin-bottom:var(--space-xl);">Enter Product Details</h3>
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-input" id="calcProductName" placeholder="e.g., Bamboo Cutlery Set" oninput="calculateProfit()">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Cost (₹) *</label>
+              <input type="number" class="form-input" id="calcCost" placeholder="350" value="350" oninput="calculateProfit()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Selling Price (₹) *</label>
+              <input type="number" class="form-input" id="calcSellingPrice" placeholder="899" value="899" oninput="calculateProfit()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Shipping Cost (₹)</label>
+              <input type="number" class="form-input" id="calcShipping" placeholder="50" value="50" oninput="calculateProfit()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Packaging Cost (₹)</label>
+              <input type="number" class="form-input" id="calcPackaging" placeholder="20" value="20" oninput="calculateProfit()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">GST Rate (%)</label>
+              <select class="form-input" id="calcGST" onchange="calculateProfit()">
+                <option value="0">0% (Exempt)</option>
+                <option value="5">5%</option>
+                <option value="12" selected>12%</option>
+                <option value="18">18%</option>
+                <option value="28">28%</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Payment Gateway Fee (%)</label>
+              <input type="number" class="form-input" id="calcGatewayFee" value="2" step="0.1" oninput="calculateProfit()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Marketing Cost per Sale (₹)</label>
+              <input type="number" class="form-input" id="calcMarketing" placeholder="100" value="100" oninput="calculateProfit()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">RTO Rate (%)</label>
+              <input type="number" class="form-input" id="calcRTO" value="5" step="1" oninput="calculateProfit()">
+              <small style="color:var(--text-muted); font-size:11px;">Return-to-origin rate</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monthly Sales Volume (units)</label>
+            <input type="number" class="form-input" id="calcVolume" value="100" oninput="calculateProfit()">
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div>
+          <div class="admin-card" style="background: linear-gradient(135deg, rgba(74,222,128,0.05), rgba(56,189,248,0.05));">
+            <h3 style="margin-bottom:var(--space-xl);">Profit Breakdown</h3>
+            <div class="calc-results">
+              <div class="calc-row">
+                <span>Selling Price</span>
+                <span id="resultSellingPrice" class="calc-value">₹899</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− Product Cost</span>
+                <span id="resultCost" class="calc-value">₹350</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− Shipping</span>
+                <span id="resultShipping" class="calc-value">₹50</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− Packaging</span>
+                <span id="resultPackaging" class="calc-value">₹20</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− GST (<span id="resultGSTRate">12</span>%)</span>
+                <span id="resultGST" class="calc-value">₹96</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− Payment Gateway (<span id="resultGatewayRate">2</span>%)</span>
+                <span id="resultGateway" class="calc-value">₹18</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− Marketing Cost</span>
+                <span id="resultMarketing" class="calc-value">₹100</span>
+              </div>
+              <div class="calc-row deduction">
+                <span>− RTO Loss (est.)</span>
+                <span id="resultRTO" class="calc-value">₹27</span>
+              </div>
+              <div class="calc-divider"></div>
+              <div class="calc-row total">
+                <span>Net Profit per Unit</span>
+                <span id="resultProfit" class="calc-value profit-positive">₹238</span>
+              </div>
+              <div class="calc-row">
+                <span>Profit Margin</span>
+                <span id="resultMargin" class="calc-value" style="color:var(--color-primary);">26.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 style="margin-bottom:var(--space-lg);">📊 Monthly Projection</h3>
+            <div class="calc-results">
+              <div class="calc-row">
+                <span>Monthly Revenue</span>
+                <span id="resultMonthlyRevenue" class="calc-value">₹89,900</span>
+              </div>
+              <div class="calc-row">
+                <span>Monthly Costs</span>
+                <span id="resultMonthlyCosts" class="calc-value" style="color:#ef4444;">₹66,100</span>
+              </div>
+              <div class="calc-divider"></div>
+              <div class="calc-row total">
+                <span>Monthly Net Profit</span>
+                <span id="resultMonthlyProfit" class="calc-value profit-positive">₹23,800</span>
+              </div>
+              <div class="calc-row total">
+                <span>Yearly Projection</span>
+                <span id="resultYearlyProfit" class="calc-value profit-positive">₹2,85,600</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card" id="verdictCard">
+            <div id="calcVerdict" class="calc-verdict">
+              <span class="verdict-icon">✅</span>
+              <div>
+                <strong id="verdictTitle">Good Product!</strong>
+                <p id="verdictText" style="color:var(--text-secondary); font-size:var(--text-sm); margin-top:0.25rem;">Margin above 20% — viable for dropshipping in India.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="tools.js"></script>
+</body>
+</html>

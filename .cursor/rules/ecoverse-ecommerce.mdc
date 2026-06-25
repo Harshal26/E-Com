@@ -1,0 +1,22 @@
+---
+description: EcoVerse India D2C e-commerce context — brand rules, doc locations, MVP stage awareness
+alwaysApply: true
+---
+
+# EcoVerse E-commerce Project
+
+This is **EcoVerse** — India D2C eco-friendly lifestyle brand. Pre-launch MVP.
+
+## Read First
+- `AGENTS.md` — shared AI instructions
+- `data/business-config.json` — brand & business rules
+- `docs/` — strategy, investor pitch, operations
+
+## Key Rules
+- Currency: INR. India market (COD, UPI, pincode validation)
+- Do not treat demo review counts as real
+- `STORE_CONFIG` in `app.js` matches `data/business-config.json` storeRules
+- Invoke skill `india-ecommerce-expert` for business/strategy questions
+
+## Before Going Live
+GST, Razorpay, Shiprocket, real supplier costs, remove fake social proof

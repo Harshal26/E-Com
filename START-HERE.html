@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Here — Tinyexports</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    body { background: var(--bg-body); min-height: 100vh; }
+    .start-wrap { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; }
+    .start-logo { font-size: 4rem; margin-bottom: 0.5rem; }
+    .start-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .start-sub { color: var(--text-secondary); margin-bottom: 2.5rem; line-height: 1.6; }
+    .start-grid { display: grid; gap: 1rem; text-align: left; }
+    .start-card {
+      display: block; padding: 1.25rem 1.5rem; border-radius: 14px;
+      background: var(--bg-secondary); border: 2px solid var(--border-light);
+      text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s;
+    }
+    .start-card:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+    .start-card.primary { border-color: var(--color-primary); background: rgba(74,222,128,0.08); }
+    .start-card h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+    .start-card p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+    .start-card .icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .tip-box {
+      margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 12px;
+      background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.35);
+      text-align: left; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;
+    }
+    .tip-box strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="start-wrap">
+    <div class="start-logo">📦</div>
+    <h1 class="start-title">Welcome to <span class="text-gradient">Tinyexports</span></h1>
+    <p class="start-sub">
+      Your eco-friendly e-commerce business starter kit.<br>
+      Click a button below to open what you need.
+    </p>
+
+    <div class="start-grid">
+      <a href="index.html" class="start-card primary">
+        <div class="icon">🛒</div>
+        <h3>Open My Store</h3>
+        <p>See your Tinyexports shop — products, cart, checkout demo.</p>
+      </a>
+
+      <a href="docs/guide.html" class="start-card primary">
+        <div class="icon">📖</div>
+        <h3>Business Guide (Start Here)</h3>
+        <p>Simple explanation of your business, plan, and what to do next. Easy to read.</p>
+      </a>
+
+      <a href="docs/index.html" class="start-card">
+        <div class="icon">📚</div>
+        <h3>All Documents</h3>
+        <p>Strategy review, investor pitch, order flows, supplier map.</p>
+      </a>
+
+      <a href="admin/index.html" class="start-card">
+        <div class="icon">📊</div>
+        <h3>Admin Dashboard</h3>
+        <p>Manage products, orders, profit calculator, product research.</p>
+      </a>
+
+      <a href="tools/calculator.html" class="start-card">
+        <div class="icon">🧮</div>
+        <h3>Profit Calculator</h3>
+        <p>Check if a product is profitable after GST, shipping, and ads.</p>
+      </a>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Site not loading properly?</strong><br>
+      Double-click <strong>START-STORE.bat</strong> in your E-com folder — it starts a local server and opens the site correctly in your browser. Keep that black window open while you browse.
+    </div>
+  </div>
+</body>
+</html>

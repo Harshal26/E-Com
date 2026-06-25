@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Products — Tinyexports Admin</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="admin">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="index.html" class="admin-nav-item"><span>📊</span> Dashboard</a>
+        <a href="products.html" class="admin-nav-item active"><span>📦</span> Products</a>
+        <a href="orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../tools/research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="../tools/calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">Products</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Manage your product catalog.</p>
+        </div>
+      </header>
+
+      <!-- Add Product Form -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">➕ Add New Product</h3>
+        <form id="addProductForm">
+          <div class="product-form-grid">
+            <div>
+              <div class="form-group">
+                <label class="form-label">Product Name *</label>
+                <input type="text" class="form-input" id="prodName" required placeholder="e.g., Bamboo Cutlery Set">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Selling Price (₹) *</label>
+                  <input type="number" class="form-input" id="prodPrice" required placeholder="899">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">MRP / Original Price (₹)</label>
+                  <input type="number" class="form-input" id="prodOriginalPrice" placeholder="1499">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select class="form-input" id="prodCategory" required>
+                  <option value="">Select category</option>
+                  <option value="Kitchen & Dining">Kitchen & Dining</option>
+                  <option value="Home Decor">Home Decor</option>
+                  <option value="Office & Desk">Office & Desk</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-input" id="prodDescription" rows="5" placeholder="Product description..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Image URL</label>
+                <input type="text" class="form-input" id="prodImage" placeholder="https://...">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Add Product</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Products Table -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">All Products (12)</h3>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr><th>ID</th><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr><td>1</td><td><strong>Bamboo Cutlery Travel Set</strong></td><td>Kitchen</td><td>₹899</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>2</td><td><strong>Borosilicate Glass Water Bottle</strong></td><td>Lifestyle</td><td>₹1,299</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>3</td><td><strong>Wooden Desk Organizer — Walnut</strong></td><td>Office</td><td>₹1,799</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>4</td><td><strong>Coconut Shell Bowl Set</strong></td><td>Kitchen</td><td>₹1,199</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>5</td><td><strong>Cork Yoga Mat — Premium</strong></td><td>Lifestyle</td><td>₹2,999</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>6</td><td><strong>Bamboo Wireless Charging Pad</strong></td><td>Office</td><td>₹1,499</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>7</td><td><strong>Jute & Cotton Macramé Wall Hanging</strong></td><td>Home Decor</td><td>₹1,599</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+              <tr><td>8</td><td><strong>Recycled Glass Terrarium Planter</strong></td><td>Home Decor</td><td>₹1,899</td><td><span class="status-badge status-delivered">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="this.closest('tr').remove()">🗑️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

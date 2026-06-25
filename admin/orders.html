@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Orders — Tinyexports Admin</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="admin">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="index.html" class="admin-nav-item"><span>📊</span> Dashboard</a>
+        <a href="products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="orders.html" class="admin-nav-item active"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../tools/research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="../tools/calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">Orders</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Track and manage customer orders.</p>
+        </div>
+        <div style="display:flex; gap:var(--space-md);">
+          <select class="form-input" style="width:auto; padding:0.5rem 1rem; font-size:var(--text-sm);">
+            <option>All Statuses</option>
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Order Stats -->
+      <div class="admin-stats-grid" style="grid-template-columns:repeat(5,1fr);">
+        <div class="admin-stat-card">
+          <div class="admin-stat-info" style="text-align:center; width:100%;">
+            <span class="admin-stat-label">Total</span>
+            <span class="admin-stat-value" style="font-size:var(--text-xl);">186</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info" style="text-align:center; width:100%;">
+            <span class="admin-stat-label">Pending</span>
+            <span class="admin-stat-value" style="font-size:var(--text-xl); color:var(--text-muted);">8</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info" style="text-align:center; width:100%;">
+            <span class="admin-stat-label">Processing</span>
+            <span class="admin-stat-value" style="font-size:var(--text-xl); color:#fbbf24;">12</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info" style="text-align:center; width:100%;">
+            <span class="admin-stat-label">Shipped</span>
+            <span class="admin-stat-value" style="font-size:var(--text-xl); color:var(--color-accent);">24</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info" style="text-align:center; width:100%;">
+            <span class="admin-stat-label">Delivered</span>
+            <span class="admin-stat-value" style="font-size:var(--text-xl); color:var(--color-primary);">142</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="admin-card">
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Order ID</th><th>Date</th><th>Customer</th><th>City</th><th>Product</th><th>Amount</th><th>Payment</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>EV-2026-001</code></td><td>Jun 1</td><td>Ananya Sharma</td><td>Mumbai</td><td>Bamboo Cutlery Set</td><td>₹899</td><td>UPI</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+              <tr><td><code>EV-2026-002</code></td><td>Jun 1</td><td>Rahul Kumar</td><td>Bangalore</td><td>Coconut Shell Bowls</td><td>₹1,199</td><td>Card</td><td><span class="status-badge status-shipped">Shipped</span></td></tr>
+              <tr><td><code>EV-2026-003</code></td><td>Jun 2</td><td>Priya Gupta</td><td>Jaipur</td><td>Cork Yoga Mat</td><td>₹2,999</td><td>COD</td><td><span class="status-badge status-processing">Processing</span></td></tr>
+              <tr><td><code>EV-2026-004</code></td><td>Jun 2</td><td>Vikram Singh</td><td>Delhi</td><td>Glass Water Bottle</td><td>₹1,299</td><td>UPI</td><td><span class="status-badge status-pending">Pending</span></td></tr>
+              <tr><td><code>EV-2026-005</code></td><td>May 31</td><td>Meera Patel</td><td>Ahmedabad</td><td>Wooden Desk Organizer</td><td>₹1,799</td><td>Card</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+              <tr><td><code>EV-2026-006</code></td><td>May 31</td><td>Arun Nair</td><td>Chennai</td><td>Beeswax Food Wraps</td><td>₹799</td><td>UPI</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+              <tr><td><code>EV-2026-007</code></td><td>May 30</td><td>Sneha Reddy</td><td>Hyderabad</td><td>Bamboo Laptop Stand</td><td>₹2,199</td><td>Net Banking</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+              <tr><td><code>EV-2026-008</code></td><td>May 30</td><td>Karthik Iyer</td><td>Pune</td><td>Macramé Wall Hanging</td><td>₹1,599</td><td>COD</td><td><span class="status-badge status-shipped">Shipped</span></td></tr>
+              <tr><td><code>EV-2026-009</code></td><td>May 29</td><td>Diya Kapoor</td><td>Kolkata</td><td>Terrarium Planter</td><td>₹1,899</td><td>UPI</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+              <tr><td><code>EV-2026-010</code></td><td>May 29</td><td>Arjun Mehta</td><td>Lucknow</td><td>Loofah Kitchen Sponge</td><td>₹449</td><td>COD</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

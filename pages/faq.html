@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently Asked Questions about Tinyexports — shipping, returns, payments, and product care.">
+  <title>FAQs — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+  <style>
+    .faq-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+      transition: all var(--transition-base);
+    }
+    .faq-item:hover { border-color: var(--border-light); }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--space-xl);
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: var(--text-base);
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+    .faq-question:hover { color: var(--color-primary); }
+    .faq-toggle {
+      font-size: var(--text-xl);
+      color: var(--color-primary);
+      transition: transform var(--transition-base);
+      flex-shrink: 0;
+      margin-left: var(--space-md);
+    }
+    .faq-item.active .faq-toggle { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 var(--space-xl) var(--space-xl);
+    }
+    .faq-answer p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: var(--text-sm);
+    }
+    .faq-category {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin: var(--space-2xl) 0 var(--space-lg);
+      color: var(--text-primary);
+    }
+    .faq-category:first-of-type { margin-top: 0; }
+  </style>
+</head>
+<body data-page="faq">
+
+  <div class="offer-strip">
+    <span>🚚 Free Shipping on ₹999+</span>
+    <span>💳 COD Available</span>
+    <span>↩️ 7-Day Easy Returns</span>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><img src="../assets/logo.png" alt="Tinyexports" class="logo-img"><span>Tinyexports</span></a>
+      <div class="header-search">
+        <input type="text" placeholder="Search for products..." id="headerSearchInput" autocomplete="off">
+        <button class="header-search-btn" id="headerSearchBtn">🔍</button>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span><span class="action-label">Theme</span></button>
+        <a href="../wishlist.html" class="nav-action-btn"><span class="action-icon">♡</span><span class="action-label">Wishlist</span></a>
+        <a href="../cart.html" class="nav-action-btn" id="cartBtn"><span class="action-icon">🛒</span><span class="action-label">Cart</span><span class="cart-badge" id="cartBadge" style="display:none;">0</span></a>
+        <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-bar">
+    <div class="category-bar-inner">
+      <a href="../products.html" class="category-bar-link"><span class="cat-icon">🏠</span> All</a>
+      <a href="../products.html?cat=kitchen" class="category-bar-link"><span class="cat-icon">🍃</span> Kitchen</a>
+      <a href="../products.html?cat=home" class="category-bar-link"><span class="cat-icon">🏡</span> Home Decor</a>
+      <a href="../products.html?cat=office" class="category-bar-link"><span class="cat-icon">💼</span> Office</a>
+      <a href="../products.html?cat=lifestyle" class="category-bar-link"><span class="cat-icon">📦</span> Lifestyle</a>
+    </div>
+  </nav>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="../products.html" class="nav-link">Shop</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span class="separator">›</span><span>FAQs</span></nav>
+      <h1>Frequently Asked <span class="text-gradient">Questions</span></h1>
+      <p>Everything you need to know about Tinyexports.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--bg-body);">
+    <div class="container" style="max-width:800px;">
+
+      <h3 class="faq-category">🛒 Orders & Shipping</h3>
+
+      <div class="faq-item" id="faq-1">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How long does shipping take?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We ship all orders within 24 hours of confirmation. Delivery typically takes 3-7 business days depending on your location. Metro cities (Mumbai, Delhi, Bangalore, Chennai, Kolkata, Hyderabad) usually receive orders in 3-4 days. We use trusted shipping partners like Delhivery, BlueDart, and India Post for reliable delivery.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-2">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is shipping really free?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! We offer free shipping on all orders above ₹999 across India. For orders below ₹999, a flat shipping charge of ₹99 applies. We believe sustainable products should be accessible to everyone, and free shipping helps make that possible.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-3">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I track my order?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely! Once your order ships, you'll receive a tracking link via WhatsApp and email. You can track your package in real-time through our shipping partner's website. For any issues, reach out to us on WhatsApp and we'll help you immediately.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-4">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you deliver to my city/town?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We deliver to 25,000+ pincodes across India — covering all major cities, towns, and most rural areas. If you can enter your pincode at checkout, we deliver there! For remote locations, delivery may take 1-2 extra days.</p>
+        </div>
+      </div>
+
+      <h3 class="faq-category">💳 Payments</h3>
+
+      <div class="faq-item" id="faq-5">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What payment methods do you accept?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We accept all major payment methods: UPI (GPay, PhonePe, Paytm, BHIM), Credit & Debit Cards (Visa, MasterCard, RuPay, Amex), Net Banking, and Cash on Delivery (COD). All online payments are processed securely through Razorpay with 256-bit SSL encryption.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-6">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is Cash on Delivery available?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! COD is available on orders up to ₹5,000 for 25,000+ pincodes across India. A small COD handling charge of ₹49 may apply on orders below ₹999. We recommend prepaid orders for faster dispatch.</p>
+        </div>
+      </div>
+
+      <h3 class="faq-category">↩️ Returns & Refunds</h3>
+
+      <div class="faq-item" id="faq-7">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your return policy?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We offer a 7-day hassle-free return policy. If you receive a damaged, defective, or wrong product, simply message us on WhatsApp within 7 days of delivery with photos. We'll arrange a free reverse pickup and issue a full refund or replacement — no questions asked.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-8">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How long do refunds take?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Once we receive and inspect the returned product, refunds are processed within 3-5 business days. The amount is credited back to your original payment method. For COD orders, refunds are processed to your bank account via NEFT/UPI.</p>
+        </div>
+      </div>
+
+      <h3 class="faq-category">🌱 Products</h3>
+
+      <div class="faq-item" id="faq-9">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Are all products really eco-friendly?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>100% yes! Every product on Tinyexports is made from sustainable, biodegradable, or recycled materials — bamboo, cork, coconut shell, jute, organic cotton, beeswax, sabai grass, natural loofah, and recycled glass. We also ensure our packaging is 100% plastic-free, using recycled paper, cotton bags, and compostable materials.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-10">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I care for bamboo / wooden products?</span>
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Bamboo and wooden products last for years with simple care: wash with mild soap and warm water, pat dry immediately — avoid soaking. Apply food-grade mineral oil or coconut oil once a month to maintain the finish. Keep away from direct sunlight for extended periods. Never put them in the dishwasher or microwave.</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align:center; margin-top:var(--space-3xl); padding:var(--space-2xl); border-radius:var(--radius-lg); border:1px solid var(--border-subtle); background: var(--bg-card);">
+        <h3 style="margin-bottom:var(--space-sm);">Still have questions?</h3>
+        <p style="color:var(--text-secondary); margin-bottom:var(--space-lg);">We're here to help! Reach out anytime.</p>
+        <div style="display:flex; gap:var(--space-md); justify-content:center; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Contact Us</a>
+          <a href="https://wa.me/919999999999?text=Hi!%20I%20have%20a%20question%20about%20Tinyexports" target="_blank" class="btn btn-secondary">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Tinyexports. All rights reserved. Made with 🧡 in India.</p>
+        <div class="footer-payment"><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>COD</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/products.js"></script>
+  <script src="../app.js"></script>
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const wasActive = item.classList.contains('active');
+      // Close all
+      document.querySelectorAll('.faq-item.active').forEach(el => el.classList.remove('active'));
+      // Toggle current
+      if (!wasActive) item.classList.add('active');
+    }
+  </script>
+</body>
+</html>

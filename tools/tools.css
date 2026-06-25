@@ -1,0 +1,225 @@
+/* ============================================
+   Research & Calculator Tool Styles
+   ============================================ */
+
+/* Scorecard Grid */
+.scorecard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.scorecard-item {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+}
+
+.scorecard-item label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+  font-weight: 500;
+}
+
+.score-slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+  border: none;
+  cursor: pointer;
+}
+
+.score-display {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+.score-display .score-value {
+  color: var(--color-primary);
+  font-size: var(--text-lg);
+}
+
+/* Total Score Box */
+.total-score-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(56, 189, 248, 0.08));
+  border: 1px solid var(--border-light);
+}
+
+.total-score-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.total-score-value {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 900;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.total-score-max {
+  font-size: var(--text-xl);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.total-score-verdict {
+  margin-left: auto;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.total-score-box.score-high { border-color: var(--color-primary); }
+.total-score-box.score-mid { border-color: #fbbf24; }
+.total-score-box.score-low { border-color: #ef4444; }
+
+/* Checklist */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.checklist-item:hover {
+  border-color: var(--border-light);
+  background: var(--bg-glass-hover);
+}
+
+.checklist-item input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.checklist-item:has(input:checked) {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* Calculator Results */
+.calc-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.calc-row.deduction {
+  color: var(--text-muted);
+}
+
+.calc-row.total {
+  font-weight: 700;
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  padding: var(--space-md) 0;
+}
+
+.calc-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.calc-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: var(--space-sm) 0;
+}
+
+.profit-positive {
+  color: var(--color-primary) !important;
+}
+
+.profit-negative {
+  color: #ef4444 !important;
+}
+
+/* Verdict */
+.calc-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.verdict-icon {
+  font-size: var(--text-3xl);
+}
+
+/* Saved Research Items */
+.saved-research-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-sm);
+}
+
+.saved-research-item .name {
+  font-weight: 600;
+}
+
+.saved-research-item .score {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .scorecard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .total-score-box {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .total-score-verdict {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}

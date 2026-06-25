@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure checkout — Tinyexports sustainable products.">
+  <title>Checkout — Tinyexports</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+</head>
+<body data-page="checkout">
+
+  <div class="offer-strip">
+    <span>🔒 100% Secure Checkout</span>
+    <span>💳 UPI / Card / COD</span>
+    <span>🚚 Free Shipping on ₹999+</span>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><img src="assets/logo.png" alt="Tinyexports" class="logo-img"><span>Tinyexports</span></a>
+      <div class="header-search">
+        <input type="text" placeholder="Search for products..." id="headerSearchInput" autocomplete="off">
+        <button class="header-search-btn" id="headerSearchBtn">🔍</button>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span><span class="action-label">Theme</span></button>
+        <a href="cart.html" class="nav-action-btn" id="cartBtn"><span class="action-icon">🛒</span><span class="action-label">Cart</span><span class="cart-badge" id="cartBadge" style="display:none;">0</span></a>
+        <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-bar">
+    <div class="category-bar-inner">
+      <a href="products.html" class="category-bar-link"><span class="cat-icon">🏠</span> All Products</a>
+      <a href="cart.html" class="category-bar-link"><span class="cat-icon">🛒</span> Cart</a>
+    </div>
+  </nav>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Shop</a>
+    <a href="cart.html" class="nav-link">Cart</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a><span class="separator">›</span>
+        <a href="cart.html">Cart</a><span class="separator">›</span>
+        <span>Checkout</span>
+      </nav>
+      <h1>Secure <span class="text-gradient">Checkout</span></h1>
+      <p>UPI-first pilot checkout for India. COD is manually confirmed before dispatch.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--bg-body);">
+    <div class="container" id="checkoutContent">
+      <div class="checkout-grid">
+        <form id="checkoutForm">
+          <div class="glass-card" style="padding: var(--space-xl); margin-bottom: var(--space-lg);">
+            <h3 style="margin-bottom: var(--space-lg);">📦 Shipping Details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name *</label>
+                <input type="text" class="form-input" id="firstName" required placeholder="Rahul">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name *</label>
+                <input type="text" class="form-input" id="lastName" required placeholder="Kumar">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" class="form-input" id="email" required placeholder="rahul@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number (WhatsApp) *</label>
+              <input type="tel" class="form-input" id="phone" required placeholder="+91 98765 43210" inputmode="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="address">Street Address *</label>
+              <input type="text" class="form-input" id="address" required placeholder="123, Green Avenue, Sector 5">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="city">City *</label>
+                <input type="text" class="form-input" id="city" required placeholder="Mumbai">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="state">State *</label>
+                <select class="form-select form-input" id="state" required>
+                  <option value="">Select State</option>
+                  <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                  <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+                  <option>Delhi</option><option>Goa</option><option>Gujarat</option>
+                  <option>Haryana</option><option>Himachal Pradesh</option>
+                  <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+                  <option>Madhya Pradesh</option><option>Maharashtra</option>
+                  <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+                  <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                  <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                  <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option>
+                  <option>Uttarakhand</option><option>West Bengal</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pincode">Pincode *</label>
+              <input type="text" class="form-input" id="pincode" required placeholder="400001" maxlength="6" pattern="[0-9]{6}" inputmode="numeric">
+              <small style="color:var(--text-muted); font-size:11px;">Serviceability is confirmed before dispatch during the pilot.</small>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding: var(--space-xl);">
+            <h3 style="margin-bottom: var(--space-lg);">Payment Method</h3>
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <label class="filter-option" style="padding:var(--space-md); border-radius:var(--radius-sm); border:1px solid var(--border-light); cursor:pointer;">
+                <input type="radio" name="payment" value="upi" checked style="accent-color:var(--color-primary);">
+                <span>UPI prepaid (recommended)</span>
+              </label>
+              <label class="filter-option" style="padding:var(--space-md); border-radius:var(--radius-sm); border:1px solid var(--border-light); cursor:pointer;">
+                <input type="radio" name="payment" value="card" style="accent-color:var(--color-primary);">
+                <span>Credit / Debit Card</span>
+              </label>
+              <label class="filter-option" style="padding:var(--space-md); border-radius:var(--radius-sm); border:1px solid var(--border-light); cursor:pointer;">
+                <input type="radio" name="payment" value="netbanking" style="accent-color:var(--color-primary);">
+                <span>Net Banking</span>
+              </label>
+              <label class="filter-option" style="padding:var(--space-md); border-radius:var(--radius-sm); border:1px solid var(--border-light); cursor:pointer;">
+                <input type="radio" name="payment" value="cod" style="accent-color:var(--color-primary);">
+                <span>Cash on Delivery - pilot approval required</span>
+              </label>
+            </div>
+            <p class="summary-note">Prepaid orders get a launch discount. COD adds a handling fee and is capped during launch to control RTO losses.</p>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:var(--space-lg);">
+              Save Demo Order
+            </button>
+            <p style="text-align:center; font-size:var(--text-xs); color:var(--text-muted); margin-top:var(--space-md);">
+              By placing this order, you agree to our <a href="pages/terms.html">Terms & Conditions</a> and <a href="pages/privacy.html">Privacy Policy</a>.
+            </p>
+          </div>
+        </form>
+
+        <div class="order-summary" id="checkoutSummary">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Tinyexports. All rights reserved. Made with 🧡 in India.</p>
+        <div class="footer-payment"><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>COD</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

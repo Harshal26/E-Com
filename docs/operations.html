@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order & Operations — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <nav class="doc-nav">
+    <a href="../START-HERE.html">🏠 Home</a> <span class="sep">|</span>
+    <a href="index.html">📚 Docs</a> <span class="sep">|</span>
+    <a href="guide.html">Guide</a> <span class="sep">|</span>
+    <strong>Operations</strong>
+  </nav>
+  <article class="doc-page">
+    <h1>Order & Operations</h1>
+    <p class="doc-lead">How orders move from click to delivery — customer side and your side.</p>
+
+    <h2>Customer Journey</h2>
+    <div class="doc-flow">Browse → Product page → Add to cart → Checkout
+  → Enter address + phone + pincode
+  → Choose UPI/Card (5% off) OR COD (₹49 fee, max ₹2,500)
+  → Place order → Confirmation
+  → Receive tracking → Delivery → Review or return</div>
+
+    <h2>Your Operations Checklist (Every Order)</h2>
+    <ul class="doc-checklist">
+      <li>Order appears in Admin → Orders</li>
+      <li>Prepaid: verify payment in Razorpay</li>
+      <li>COD: WhatsApp/call customer to confirm within 2 hours</li>
+      <li>Pick items from inventory + QC check</li>
+      <li>Pack with GST invoice + thank-you card</li>
+      <li>Create AWB on Shiprocket</li>
+      <li>Send tracking link to customer on WhatsApp</li>
+      <li>Mark order as Shipped</li>
+    </ul>
+
+    <h2>Payment Flows</h2>
+    <h3>Prepaid (UPI / Card)</h3>
+    <p>Customer pays on Razorpay → payment confirmed → you ship within 48 hours → money settles to bank in 2 days.</p>
+    <h3>COD (Cash on Delivery)</h3>
+    <p>Order placed → you confirm on WhatsApp → ship → courier collects cash → Shiprocket remits to you weekly.</p>
+
+    <h2>Shipping Partners</h2>
+    <table class="doc-table">
+      <tr><th>Partner</th><th>Role</th></tr>
+      <tr><td><strong>Shiprocket</strong></td><td>Main — books courier, tracking, COD reconciliation</td></tr>
+      <tr><td>Delhivery</td><td>Backup for Tier 2/3 cities</td></tr>
+      <tr><td>India Post</td><td>Light items to remote areas</td></tr>
+    </table>
+
+    <h2>Returns (7 Days)</h2>
+    <p>Customer contacts support → verify within 7 days → arrange reverse pickup → QC item → refund via UPI/original payment.</p>
+
+    <h2>Order Status Codes</h2>
+    <table class="doc-table">
+      <tr><th>Status</th><th>Meaning</th></tr>
+      <tr><td>Payment Link Pending</td><td>Prepaid — waiting for payment</td></tr>
+      <tr><td>COD Confirmation Needed</td><td>Call/WhatsApp customer first</td></tr>
+      <tr><td>Confirmed</td><td>Ready to pick & pack</td></tr>
+      <tr><td>Shipped</td><td>With courier — tracking sent</td></tr>
+      <tr><td>Delivered</td><td>Complete — ask for review</td></tr>
+      <tr><td>RTO</td><td>Customer refused — product returns to you</td></tr>
+      <tr><td>Refunded</td><td>Return complete, money sent back</td></tr>
+    </table>
+
+    <h2>Demo vs Production</h2>
+    <table class="doc-table">
+      <tr><th>Feature</th><th>Now (Demo)</th><th>Production</th></tr>
+      <tr><td>Orders</td><td>Browser storage</td><td>Razorpay + database/Shopify</td></tr>
+      <tr><td>Payments</td><td>Simulated</td><td>Razorpay live</td></tr>
+      <tr><td>Shipping</td><td>None</td><td>Shiprocket AWB</td></tr>
+      <tr><td>Reviews</td><td>Placeholder numbers</td><td>Real customer reviews</td></tr>
+    </table>
+
+    <div class="doc-btn-row">
+      <a href="suppliers.html" class="btn btn-primary">Supplier Map →</a>
+      <a href="guide.html" class="btn btn-secondary">← Simple Guide</a>
+    </div>
+  </article>
+</body>
+</html>

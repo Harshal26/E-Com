@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+</head>
+<body data-page="admin">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="index.html" class="admin-nav-item active">
+          <span>📊</span> Dashboard
+        </a>
+        <a href="products.html" class="admin-nav-item">
+          <span>📦</span> Products
+        </a>
+        <a href="orders.html" class="admin-nav-item">
+          <span>📋</span> Orders
+        </a>
+        <div class="admin-nav-divider"></div>
+        <a href="../tools/research.html" class="admin-nav-item">
+          <span>🔍</span> Product Research
+        </a>
+        <a href="../tools/calculator.html" class="admin-nav-item">
+          <span>🧮</span> Profit Calculator
+        </a>
+        <a href="../docs/index.html" class="admin-nav-item">
+          <span>📚</span> Business Docs
+        </a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item">
+          <span>🌐</span> View Store
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">Dashboard</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Welcome back! Here's your business overview.</p>
+        </div>
+        <div style="display:flex; gap:var(--space-md); align-items:center;">
+          <span style="font-size:var(--text-sm); color:var(--text-muted);">June 2, 2026</span>
+          <div style="width:36px; height:36px; border-radius:var(--radius-full); background:var(--gradient-primary); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--text-inverse);">A</div>
+        </div>
+      </header>
+
+      <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-xl);">
+        <strong>⚠️ DEMO METRICS:</strong> The data below, including product ratings and review counts, is placeholder data. Please replace with actual metrics before launch.
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background:rgba(99,102,241,0.1); color:var(--color-primary);">💰</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Total Revenue</span>
+            <span class="admin-stat-value">₹2,47,850</span>
+            <span class="admin-stat-change positive">+12.5% from last month</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background:rgba(56,189,248,0.1); color:var(--color-accent);">📦</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Total Orders</span>
+            <span class="admin-stat-value">186</span>
+            <span class="admin-stat-change positive">+8.3% from last month</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background:rgba(192,132,252,0.1); color:var(--color-secondary);">👥</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Customers</span>
+            <span class="admin-stat-value">142</span>
+            <span class="admin-stat-change positive">+15.2% from last month</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background:rgba(251,191,36,0.1); color:#fbbf24;">⭐</div>
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Avg. Rating</span>
+            <span class="admin-stat-value">4.6</span>
+            <span class="admin-stat-change positive">+0.2 from last month</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="admin-charts-row">
+        <div class="admin-card">
+          <h3>Revenue Overview</h3>
+          <div class="chart-placeholder" id="revenueChart">
+            <div class="chart-bars">
+              <div class="chart-bar-group"><div class="chart-bar" style="height:45%"></div><span>Jan</span></div>
+              <div class="chart-bar-group"><div class="chart-bar" style="height:62%"></div><span>Feb</span></div>
+              <div class="chart-bar-group"><div class="chart-bar" style="height:55%"></div><span>Mar</span></div>
+              <div class="chart-bar-group"><div class="chart-bar" style="height:78%"></div><span>Apr</span></div>
+              <div class="chart-bar-group"><div class="chart-bar" style="height:85%"></div><span>May</span></div>
+              <div class="chart-bar-group"><div class="chart-bar active" style="height:92%"></div><span>Jun</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h3>Top Categories</h3>
+          <div class="category-stats">
+            <div class="category-stat-row">
+              <span>🍃 Kitchen & Dining</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+              <span class="progress-value">68%</span>
+            </div>
+            <div class="category-stat-row">
+              <span>🏡 Home Decor</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:52%; background:var(--color-accent);"></div></div>
+              <span class="progress-value">52%</span>
+            </div>
+            <div class="category-stat-row">
+              <span>💼 Office & Desk</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:45%; background:var(--color-secondary);"></div></div>
+              <span class="progress-value">45%</span>
+            </div>
+            <div class="category-stat-row">
+              <span>📦 Lifestyle</span>
+              <div class="progress-bar"><div class="progress-fill" style="width:35%; background:#fbbf24;"></div></div>
+              <span class="progress-value">35%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="admin-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xl);">
+          <h3>Recent Orders</h3>
+          <a href="orders.html" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>EV-2026-001</code></td>
+                <td>Ananya Sharma</td>
+                <td>Bamboo Cutlery Set</td>
+                <td>₹899</td>
+                <td><span class="status-badge status-delivered">Delivered</span></td>
+                <td>Jun 1, 2026</td>
+              </tr>
+              <tr>
+                <td><code>EV-2026-002</code></td>
+                <td>Rahul Kumar</td>
+                <td>Coconut Shell Bowls</td>
+                <td>₹1,199</td>
+                <td><span class="status-badge status-shipped">Shipped</span></td>
+                <td>Jun 1, 2026</td>
+              </tr>
+              <tr>
+                <td><code>EV-2026-003</code></td>
+                <td>Priya Gupta</td>
+                <td>Cork Yoga Mat</td>
+                <td>₹2,999</td>
+                <td><span class="status-badge status-processing">Processing</span></td>
+                <td>Jun 2, 2026</td>
+              </tr>
+              <tr>
+                <td><code>EV-2026-004</code></td>
+                <td>Vikram Singh</td>
+                <td>Glass Water Bottle</td>
+                <td>₹1,299</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>Jun 2, 2026</td>
+              </tr>
+              <tr>
+                <td><code>EV-2026-005</code></td>
+                <td>Meera Patel</td>
+                <td>Wooden Desk Organizer</td>
+                <td>₹1,799</td>
+                <td><span class="status-badge status-delivered">Delivered</span></td>
+                <td>May 31, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-lg);">Quick Actions</h3>
+        <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+          <a href="products.html" class="btn btn-primary">+ Add Product</a>
+          <a href="orders.html" class="btn btn-secondary">📋 Manage Orders</a>
+          <a href="../tools/calculator.html" class="btn btn-secondary">🧮 Profit Calculator</a>
+          <a href="../tools/research.html" class="btn btn-secondary">🔍 Product Research</a>
+          <a href="../index.html" class="btn btn-ghost">🌐 View Store</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

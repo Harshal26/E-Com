@@ -1,0 +1,98 @@
+﻿{
+  "brand": {
+    "name": "Tinyexports",
+    "tagline": "India's trusted marketplace for premium eco-friendly home, kitchen & lifestyle products",
+    "founded": "2024",
+    "headquarters": "New Delhi, India",
+    "website": "https://Tinyexports.in",
+    "email": "hello@Tinyexports.in",
+    "whatsapp": "919999999999",
+    "instagram": "@tinyexports"
+  },
+  "businessModel": {
+    "type": "D2C curated marketplace",
+    "phase": "MVP — prototype storefront (local demo orders)",
+    "revenueStreams": [
+      "Product sales (primary)",
+      "Bundle upsells",
+      "Future: subscription eco-box (Phase 3)"
+    ],
+    "targetCustomer": {
+      "age": "25–45",
+      "location": "Tier 1 & 2 Indian cities",
+      "profile": "Urban professionals, eco-conscious families, gift buyers",
+      "averageOrderValue": 1200,
+      "currency": "INR"
+    }
+  },
+  "storeRules": {
+    "freeShippingThreshold": 999,
+    "shippingFee": 99,
+    "codFee": 49,
+    "codMaxOrder": 2500,
+    "prepaidDiscountRate": 0.05,
+    "prepaidDiscountCap": 100,
+    "returnWindowDays": 7,
+    "dispatchSLAHours": 48
+  },
+  "techStack": {
+    "current": {
+      "storefront": "Custom HTML/CSS/JS (this repo)",
+      "orders": "Browser localStorage (demo only)",
+      "payments": "Not connected — manual UPI/COD workflow",
+      "hosting": "Static hosting (Netlify / Vercel / GitHub Pages)"
+    },
+    "productionRecommended": {
+      "optionA": {
+        "name": "Shopify India",
+        "storefront": "Shopify theme (Dawn or custom)",
+        "payments": "Razorpay + Shopify Payments India",
+        "apps": ["Shiprocket", "Judge.me reviews", "WhatsApp by Interakt"]
+      },
+      "optionB": {
+        "name": "Stay custom + integrate",
+        "storefront": "This codebase + backend API",
+        "payments": "Razorpay / Cashfree",
+        "shipping": "Shiprocket API",
+        "hosting": "Vercel + Supabase or Firebase"
+      }
+    }
+  },
+  "legalChecklist": {
+    "requiredBeforeFirstSale": [
+      "Register business entity (Proprietorship / LLP / Pvt Ltd)",
+      "GST registration (mandatory for e-commerce in India)",
+      "Current account in business name",
+      "Razorpay / payment gateway KYC",
+      "Privacy policy & terms (pages/terms.html, pages/privacy.html)",
+      "Return & refund policy (pages/returns.html)",
+      "Shipping policy (pages/shipping.html)"
+    ],
+    "recommended": [
+      "Trademark filing for Tinyexports",
+      "Product liability insurance",
+      "MSME Udyam registration",
+      "Startup India recognition (if eligible)"
+    ]
+  },
+  "teamRoles": {
+    "founder": "Strategy, product curation, investor relations",
+    "operations": "Supplier coordination, QC, dispatch",
+    "customerSupport": "WhatsApp + email — order confirm, returns",
+    "marketing": "Meta ads, Instagram Reels, influencer outreach",
+    "tech": "Store, integrations, analytics"
+  },
+  "kpis": {
+    "month1_3": {
+      "orders": "50–100/month",
+      "cac": "Under ₹250",
+      "marginTarget": "35%+ gross",
+      "rtoTarget": "Under 8%"
+    },
+    "month6_12": {
+      "orders": "500+/month",
+      "repeatRate": "15%+",
+      "aov": "₹1,400+"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Research Tool — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body data-page="tools">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Tools</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="../admin/index.html" class="admin-nav-item"><span>📊</span> Dashboard</a>
+        <a href="../admin/products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="../admin/orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="research.html" class="admin-nav-item active"><span>🔍</span> Product Research</a>
+        <a href="calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">🔍 Product Research Tool</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Evaluate products before adding them to your store.</p>
+        </div>
+      </header>
+
+      <!-- Research Scorecard -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">📋 Product Evaluation Scorecard</h3>
+        <p style="color:var(--text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-xl);">Rate each factor from 1-10 to get a total viability score. Products scoring 60+ are recommended.</p>
+        
+        <form id="scorecardForm">
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-input" id="researchProductName" placeholder="e.g., Bamboo Toothbrush Set">
+          </div>
+
+          <div class="scorecard-grid">
+            <div class="scorecard-item">
+              <label>Market Demand (Google Trends / Amazon BSR)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="demand">
+              <div class="score-display"><span class="score-value" id="score-demand">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Profit Margin Potential (40%+ = good)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="margin">
+              <div class="score-display"><span class="score-value" id="score-margin">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Competition Level (10 = low competition)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="competition">
+              <div class="score-display"><span class="score-value" id="score-competition">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Shipping Friendliness (light & durable)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="shipping">
+              <div class="score-display"><span class="score-value" id="score-shipping">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Return Risk (10 = very low returns)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="returns">
+              <div class="score-display"><span class="score-value" id="score-returns">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Supplier Availability (Indian suppliers)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="supplier">
+              <div class="score-display"><span class="score-value" id="score-supplier">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Social Media Appeal (Instagram/Reels worthy)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="social">
+              <div class="score-display"><span class="score-value" id="score-social">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Repeat Purchase Potential</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="repeat">
+              <div class="score-display"><span class="score-value" id="score-repeat">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Seasonality (10 = evergreen)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="season">
+              <div class="score-display"><span class="score-value" id="score-season">5</span>/10</div>
+            </div>
+            <div class="scorecard-item">
+              <label>Brand Fit (aligns with Tinyexports)</label>
+              <input type="range" min="1" max="10" value="5" class="score-slider" data-label="brand">
+              <div class="score-display"><span class="score-value" id="score-brand">5</span>/10</div>
+            </div>
+          </div>
+
+          <div class="total-score-box" id="totalScoreBox">
+            <div class="total-score-label">Total Viability Score</div>
+            <div class="total-score-value" id="totalScoreValue">50</div>
+            <div class="total-score-max">/ 100</div>
+            <div class="total-score-verdict" id="totalScoreVerdict">⚠️ Needs More Research</div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="saveResearch()" style="margin-top:var(--space-lg);">💾 Save Research</button>
+        </form>
+      </div>
+
+      <!-- Research Checklist -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">✅ Product Research Checklist</h3>
+        <div class="checklist">
+          <label class="checklist-item"><input type="checkbox"> Checked Google Trends (India) — demand is stable/rising</label>
+          <label class="checklist-item"><input type="checkbox"> Verified Amazon.in BSR — top sellers in category</label>
+          <label class="checklist-item"><input type="checkbox"> Read 50+ customer reviews — identified pain points</label>
+          <label class="checklist-item"><input type="checkbox"> Calculated profit margin (use calculator tool)</label>
+          <label class="checklist-item"><input type="checkbox"> Found 2+ Indian suppliers on IndiaMART/BaapStore</label>
+          <label class="checklist-item"><input type="checkbox"> Ordered sample from supplier — quality verified</label>
+          <label class="checklist-item"><input type="checkbox"> Checked shipping weight & dims — under 500g ideal</label>
+          <label class="checklist-item"><input type="checkbox"> Competitor pricing research — our price is competitive</label>
+          <label class="checklist-item"><input type="checkbox"> Created test ad creative for Instagram</label>
+          <label class="checklist-item"><input type="checkbox"> Product photography / mockup ready</label>
+        </div>
+      </div>
+
+      <!-- Saved Research -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">📂 Saved Research</h3>
+        <div id="savedResearch">
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">No saved research yet. Evaluate a product above and click "Save Research".</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="tools.js"></script>
+</body>
+</html>

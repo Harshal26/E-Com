@@ -1,0 +1,192 @@
+﻿{
+  "sourcingModel": "Curated D2C — buy from Indian suppliers/artisans, hold small inventory, ship from Delhi NCR warehouse",
+  "supplierTypes": [
+    {
+      "id": "artisan-direct",
+      "name": "Artisan Direct",
+      "description": "Buy from craft clusters (Kerala, Odisha, Assam). Higher story value, variable MOQ.",
+      "examples": ["Kerala coconut shell artisans", "Odisha sabai grass weavers"]
+    },
+    {
+      "id": "indiamart-wholesale",
+      "name": "IndiaMART / TradeIndia Wholesale",
+      "description": "Standardized SKUs (bamboo, cork, glass). Compare 3+ suppliers before sampling.",
+      "platforms": ["IndiaMART", "TradeIndia", "Udaan (B2B)"]
+    },
+    {
+      "id": "brand-distributor",
+      "name": "Eco Brand Distributor",
+      "description": "Authorized distributors for established eco brands (beeswax wraps, borosilicate bottles).",
+      "examples": ["Local eco-brand stockists in Delhi/Mumbai"]
+    }
+  ],
+  "logisticsPartners": [
+    {
+      "name": "Shiprocket",
+      "role": "Primary — multi-courier aggregator, COD, RTO dashboard",
+      "website": "https://www.shiprocket.in",
+      "status": "recommended"
+    },
+    {
+      "name": "Delhivery",
+      "role": "Backup — strong Tier 2/3 coverage",
+      "status": "optional"
+    },
+    {
+      "name": "India Post (Speed Post)",
+      "role": "Lightweight items under 500g to remote pincodes",
+      "status": "optional"
+    }
+  ],
+  "paymentPartners": [
+    {
+      "name": "Razorpay",
+      "role": "UPI, cards, netbanking, payment links",
+      "feeEstimate": "2% + GST",
+      "status": "recommended"
+    },
+    {
+      "name": "Cashfree",
+      "role": "Alternative gateway",
+      "status": "backup"
+    }
+  ],
+  "shopifyStack": {
+    "note": "If you migrate to Shopify India, these are your recommended app partners",
+    "core": {
+      "platform": "Shopify Basic/Shopify plan (India)",
+      "theme": "Dawn (free) or paid eco-theme",
+      "domain": "Tinyexports.in"
+    },
+    "apps": [
+      { "name": "Shiprocket", "category": "Shipping & fulfillment", "purpose": "Auto AWB, tracking, COD reconciliation" },
+      { "name": "Razorpay Payment Links", "category": "Payments", "purpose": "UPI + cards if not using Shopify Payments" },
+      { "name": "Judge.me / Loox", "category": "Reviews", "purpose": "Real customer reviews (replace demo ratings)" },
+      { "name": "Interakt / WATI", "category": "WhatsApp", "purpose": "Order confirm, COD verify, support" },
+      { "name": "Plug in SEO", "category": "SEO", "purpose": "Product meta, sitemap" },
+      { "name": "ReConvert", "category": "Upsell", "purpose": "Post-purchase bundles" }
+    ]
+  },
+  "productSourcing": [
+    {
+      "productId": 1,
+      "productName": "Bamboo Cutlery Travel Set",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Assam / Uttar Pradesh bamboo units",
+      "estimatedCost": 280,
+      "moq": 50,
+      "leadTimeDays": 7,
+      "notes": "Verify BIS/food-contact certification for cutlery"
+    },
+    {
+      "productId": 2,
+      "productName": "Borosilicate Glass Water Bottle",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Gujarat / Maharashtra glass manufacturers",
+      "estimatedCost": 450,
+      "moq": 24,
+      "leadTimeDays": 10,
+      "notes": "High breakage risk — invest in bubble mailers"
+    },
+    {
+      "productId": 3,
+      "productName": "Wooden Desk Organizer — Walnut",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Saharanpur / Jodhpur wood craft",
+      "estimatedCost": 650,
+      "moq": 20,
+      "leadTimeDays": 14,
+      "notes": "QC each piece for splinters and finish"
+    },
+    {
+      "productId": 4,
+      "productName": "Coconut Shell Bowl Set (4 Pcs)",
+      "supplierType": "artisan-direct",
+      "sourceRegion": "Kerala artisan cooperatives",
+      "estimatedCost": 380,
+      "moq": 30,
+      "leadTimeDays": 12,
+      "notes": "Strong brand story — highlight on product page"
+    },
+    {
+      "productId": 5,
+      "productName": "Cork Yoga Mat — Premium",
+      "supplierType": "brand-distributor",
+      "sourceRegion": "Mumbai / Bangalore eco fitness suppliers",
+      "estimatedCost": 1200,
+      "moq": 10,
+      "leadTimeDays": 7,
+      "notes": "Heavy SKU — shipping cost matters; price accordingly"
+    },
+    {
+      "productId": 6,
+      "productName": "Bamboo Wireless Charging Pad",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Shenzhen via Indian importers OR domestic electronics OEM",
+      "estimatedCost": 550,
+      "moq": 20,
+      "leadTimeDays": 15,
+      "notes": "Requires BIS compliance for electronics — critical"
+    },
+    {
+      "productId": 7,
+      "productName": "Jute & Cotton Macramé Wall Hanging",
+      "supplierType": "artisan-direct",
+      "sourceRegion": "Rajasthan / West Bengal home decor clusters",
+      "estimatedCost": 420,
+      "moq": 15,
+      "leadTimeDays": 10,
+      "notes": "Instagram-friendly — prioritize photography"
+    },
+    {
+      "productId": 8,
+      "productName": "Recycled Glass Terrarium Planter",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Firozabad glass / Delhi decor wholesalers",
+      "estimatedCost": 720,
+      "moq": 12,
+      "leadTimeDays": 10,
+      "notes": "Fragile — ship with foam corners"
+    },
+    {
+      "productId": 9,
+      "productName": "Organic Beeswax Food Wraps (Set of 5)",
+      "supplierType": "brand-distributor",
+      "sourceRegion": "Indian organic kitchen brands",
+      "estimatedCost": 220,
+      "moq": 40,
+      "leadTimeDays": 5,
+      "notes": "Repeat purchase SKU — good for subscriptions later"
+    },
+    {
+      "productId": 10,
+      "productName": "Bamboo Laptop Stand — Adjustable",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Delhi NCR / Bangalore office accessory suppliers",
+      "estimatedCost": 780,
+      "moq": 15,
+      "leadTimeDays": 8,
+      "notes": "Strong office/work-from-home demand"
+    },
+    {
+      "productId": 11,
+      "productName": "Handwoven Sabai Grass Basket Set",
+      "supplierType": "artisan-direct",
+      "sourceRegion": "Odisha tribal artisan groups (Mayurbhanj)",
+      "estimatedCost": 420,
+      "moq": 20,
+      "leadTimeDays": 14,
+      "notes": "CSR story for investor deck — livelihood impact"
+    },
+    {
+      "productId": 12,
+      "productName": "Natural Loofah Kitchen Sponge (6 Pack)",
+      "supplierType": "indiamart-wholesale",
+      "sourceRegion": "Tamil Nadu / Karnataka loofah growers",
+      "estimatedCost": 120,
+      "moq": 100,
+      "leadTimeDays": 5,
+      "notes": "Low AOV add-on — use for cart upsell / free gift above ₹999"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Documents — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <link rel="stylesheet" href="docs.css">
+  <style>
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .hub-card {
+      display: block; padding: 1.25rem; border-radius: 14px;
+      background: var(--bg-secondary); border: 1px solid var(--border-light);
+      text-decoration: none; color: inherit; transition: border-color 0.2s;
+    }
+    .hub-card:hover { border-color: var(--color-primary); }
+    .hub-card h3 { margin: 0.5rem 0 0.35rem; font-size: 1.05rem; }
+    .hub-card p { margin: 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+    .hub-icon { font-size: 2rem; }
+    .hub-main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  </style>
+</head>
+<body>
+  <nav class="doc-nav">
+    <a href="../START-HERE.html">🏠 Home</a>
+    <span class="sep">|</span>
+    <a href="../index.html">🛒 Store</a>
+    <span class="sep">|</span>
+    <a href="../admin/index.html">📊 Admin</a>
+    <span class="sep">|</span>
+    <strong style="color:var(--text-primary);">Documents</strong>
+  </nav>
+
+  <div class="hub-main">
+    <h1 style="font-size:2rem; margin-bottom:0.25rem;">📚 Tinyexports Documents</h1>
+    <p style="color:var(--text-secondary); margin-bottom:0;">Click any card below — opens in your browser, easy to read.</p>
+
+    <div class="doc-box yellow" style="margin-top:1.25rem;">
+      <strong>New here?</strong> Start with the <a href="guide.html">Business Guide</a> — everything explained simply.
+      To run the store properly, double-click <strong>START-STORE.bat</strong> in your project folder.
+    </div>
+
+    <div class="hub-grid">
+      <a href="guide.html" class="hub-card" style="border-color:var(--color-primary);">
+        <div class="hub-icon">📖</div>
+        <span class="doc-tag">Start here</span>
+        <h3>Business Guide</h3>
+        <p>Simple explanation of your business, how orders work, and what to do next.</p>
+      </a>
+
+      <a href="strategy.html" class="hub-card">
+        <div class="hub-icon">🎯</div>
+        <h3>Strategy Review</h3>
+        <p>Expert review: strengths, gaps, product analysis, 90-day action plan.</p>
+      </a>
+
+      <a href="pitch.html" class="hub-card">
+        <div class="hub-icon">💼</div>
+        <h3>Investor Pitch</h3>
+        <p>12-section pitch document — copy into slides for investors.</p>
+      </a>
+
+      <a href="operations.html" class="hub-card">
+        <div class="hub-icon">📦</div>
+        <h3>Order & Operations</h3>
+        <p>End-to-end order flows, payments, shipping, returns, status codes.</p>
+      </a>
+
+      <a href="suppliers.html" class="hub-card">
+        <div class="hub-icon">🏭</div>
+        <h3>Supplier Map</h3>
+        <p>Where each product is sourced, costs, MOQ, and Shopify app partners.</p>
+      </a>
+
+      <a href="../tools/calculator.html" class="hub-card">
+        <div class="hub-icon">🧮</div>
+        <h3>Profit Calculator</h3>
+        <p>Interactive tool — check margins after GST, ads, and RTO.</p>
+      </a>
+
+      <a href="../tools/research.html" class="hub-card">
+        <div class="hub-icon">🔍</div>
+        <h3>Product Research</h3>
+        <p>Score new products before adding to your catalog.</p>
+      </a>
+
+      <a href="../admin/index.html" class="hub-card">
+        <div class="hub-icon">📊</div>
+        <h3>Admin Dashboard</h3>
+        <p>Products, orders, and business tools.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
