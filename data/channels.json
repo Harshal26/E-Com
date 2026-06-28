@@ -1,0 +1,41 @@
+{
+  "channels": [
+    {
+      "id": "tinyexports",
+      "name": "Tinyexports.in",
+      "type": "own",
+      "commissionRate": 0,
+      "gatewayFee": 0.02
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon.in",
+      "type": "marketplace",
+      "commissionRate": 0.12,
+      "gatewayFee": 0
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "type": "marketplace",
+      "commissionRate": 0.10,
+      "gatewayFee": 0
+    }
+  ],
+  "fulfillmentModes": ["self", "dropship"],
+  "costHeads": [
+    "sourcing",
+    "shipping",
+    "packaging",
+    "gateway",
+    "commission",
+    "gst",
+    "ads",
+    "rto"
+  ],
+  "defaultConfig": {
+    "gstRate": 0.18,
+    "rtoRate": 0.05,
+    "defaultAdSpend": 100
+  }
+}

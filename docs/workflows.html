@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflows & Architecture — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../admin/admin.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    .workflow-container { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-xl); margin-bottom: var(--space-xl); box-shadow: var(--shadow-sm); }
+    .workflow-container h2 { margin-top: 0; margin-bottom: var(--space-md); color: var(--color-primary); }
+    .mermaid { display: flex; justify-content: center; overflow-x: auto; padding: var(--space-md) 0; }
+  </style>
+</head>
+<body data-page="admin">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="../admin/command-center.html" class="admin-nav-item"><span>🎯</span> Command Center</a>
+        <a href="../admin/index.html" class="admin-nav-item"><span>📊</span> Dashboard (Old)</a>
+        <a href="../admin/products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="../admin/orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../tools/research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="../tools/calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <a href="workflows.html" class="admin-nav-item active"><span>📐</span> Workflows</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">Workflows & Architecture</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Visual documentation of the Tinyexports dropshipping and multi-channel system.</p>
+        </div>
+      </header>
+
+      <!-- Flowchart 1: Multi-Channel Order Routing -->
+      <div class="workflow-container">
+        <h2>1. Multi-Channel Order Routing (Pure Dropshipping)</h2>
+        <p style="color:var(--text-muted); margin-bottom:var(--space-lg);">How orders flow from multiple sales channels directly to your dropship suppliers without inventory handling.</p>
+        <div class="mermaid">
+          flowchart TD
+            A(Customer Order) --> B{Which Channel?}
+            B -->|Tinyexports.in| C[Razorpay Payment]
+            B -->|Amazon.in| D[Amazon Payment]
+            B -->|Flipkart| E[Flipkart Payment]
+            
+            C --> F((Order Confirmed))
+            D --> F
+            E --> F
+            
+            F --> G[System Auto-Generates PO]
+            G --> H[Send PO to Supplier WhatsApp/Email]
+            H --> I[Supplier Packs Order]
+            I --> J[Supplier Ships Directly to Customer]
+            J --> K[Tracking Synced Back to Dashboard]
+        </div>
+      </div>
+
+      <!-- Flowchart 2: Financial Waterfall -->
+      <div class="workflow-container">
+        <h2>2. Financial Waterfall (Where every ₹100 goes)</h2>
+        <p style="color:var(--text-muted); margin-bottom:var(--space-lg);">A breakdown of how gross revenue is split into various costs before arriving at Net Profit.</p>
+        <div class="mermaid">
+          flowchart LR
+            R[Gross Revenue ₹100] --> COM[Platform Commission 12%]
+            R --> GW[Payment Gateway 2%]
+            R --> GST[GST 18%]
+            R --> COG[Supplier Cost 35%]
+            R --> SHP[Shipping & Packaging 10%]
+            R --> ADS[Marketing & Ads 5%]
+            R --> RTO[RTO Buffer 5%]
+            
+            COM & GW & GST & COG & SHP & ADS & RTO --> P((Net Profit ₹13))
+            
+            style P fill:#22c55e,stroke:#16a34a,stroke-width:4px,color:#fff
+        </div>
+      </div>
+
+      <!-- Flowchart 3: Returns & RTO Flow -->
+      <div class="workflow-container">
+        <h2>3. Returns & RTO Automation</h2>
+        <p style="color:var(--text-muted); margin-bottom:var(--space-lg);">How the system handles failed deliveries and customer returns in a dropship model.</p>
+        <div class="mermaid">
+          flowchart TD
+            D{Delivery Attempt}
+            D -->|Delivered| END1[Complete]
+            D -->|RTO / Refused| RTO[Package returned to Supplier]
+            D -->|Customer Return Request| RTN[System Approves Return]
+            
+            RTO --> LOSS[Record Shipping Loss in P&L]
+            LOSS --> RE_INV[Supplier Adds Item to Virtual Stock]
+            
+            RTN --> REV_PICK[Shiprocket Reverse Pickup]
+            REV_PICK --> SUP_QC[Supplier Quality Check]
+            SUP_QC -->|Pass| REF[Refund Customer]
+            SUP_QC -->|Fail| REJ[Reject Refund]
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' } });
+  </script>
+</body>
+</html>

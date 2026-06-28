@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Center — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="admin.css?v=3">
+  <style>
+    .channel-badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-weight: 600; }
+    .channel-tinyexports { background: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.2); }
+    .channel-amazon { background: rgba(249, 115, 22, 0.1); color: #ea580c; border: 1px solid rgba(249, 115, 22, 0.2); }
+    .channel-flipkart { background: rgba(59, 130, 246, 0.1); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.2); }
+    
+    .financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+    .finance-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); }
+    .finance-row:last-child { border-bottom: none; }
+    .finance-label { color: var(--text-muted); }
+    .finance-value { font-weight: 600; }
+    .finance-total { font-size: 1.125rem; font-weight: 700; color: var(--color-primary); border-top: 2px solid var(--border-subtle); padding-top: 0.5rem; margin-top: 0.5rem; }
+    
+    .pipeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); overflow-x: auto; padding-bottom: 1rem; }
+    .pipeline-column { background: var(--bg-secondary); border-radius: var(--radius-md); padding: var(--space-md); border: 1px solid var(--border-subtle); min-width: 250px; }
+    .pipeline-column h4 { margin-top: 0; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; display: flex; justify-content: space-between;}
+    .pipeline-count { background: var(--border-subtle); padding: 0.1rem 0.5rem; border-radius: 99px; color: var(--text-primary); font-weight: 700; }
+    
+    .pipeline-card { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-md); margin-bottom: var(--space-sm); box-shadow: var(--shadow-sm); }
+    .pipeline-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .pipeline-card-id { font-family: monospace; font-size: 0.875rem; font-weight: 600; }
+    .pipeline-card-price { font-weight: 700; color: var(--color-primary); }
+    .pipeline-card-items { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body data-page="admin">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="command-center.html" class="admin-nav-item active"><span>🎯</span> Command Center</a>
+        <a href="index.html" class="admin-nav-item"><span>📊</span> Dashboard (Old)</a>
+        <a href="products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../tools/research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="../tools/calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <a href="../docs/workflows.html" class="admin-nav-item"><span>📐</span> Workflows</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">Command Center</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Multi-channel dropshipping automation and financial tracker.</p>
+        </div>
+      </header>
+
+      <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #16a34a; padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-xl);">
+        <strong>✅ PURE DROPSHIPPING ACTIVE:</strong> All orders are automatically routed to suppliers. No physical inventory required.
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Total Gross Revenue</span>
+            <span class="admin-stat-value" id="kpi-revenue">₹0</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Total Net Profit</span>
+            <span class="admin-stat-value" id="kpi-profit" style="color:var(--color-primary)">₹0</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Avg. Profit Margin</span>
+            <span class="admin-stat-value" id="kpi-margin">0%</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-info">
+            <span class="admin-stat-label">Total Orders</span>
+            <span class="admin-stat-value" id="kpi-orders">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Breakdown -->
+      <div class="admin-card">
+        <h3 style="margin-bottom: 1rem;">Per-Penny Financial Tracker (Across All Channels)</h3>
+        <div class="financial-grid" id="financial-breakdown">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Dropshipping Pipeline -->
+      <div class="admin-card">
+        <h3 style="margin-bottom: 1rem;">Automated Dropship Pipeline</h3>
+        <div class="pipeline-grid" id="pipeline-container">
+          <div class="pipeline-column" id="col-pending">
+            <h4>1. Pending / Confirmed <span class="pipeline-count">0</span></h4>
+          </div>
+          <div class="pipeline-column" id="col-supplier">
+            <h4>2. Sent to Supplier <span class="pipeline-count">0</span></h4>
+          </div>
+          <div class="pipeline-column" id="col-shipped">
+            <h4>3. Shipped <span class="pipeline-count">0</span></h4>
+          </div>
+          <div class="pipeline-column" id="col-delivered">
+            <h4>4. Delivered <span class="pipeline-count">0</span></h4>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../data/demo-data.js"></script>
+  <script src="order-flow.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const channelsConfig = await OrderFlowEngine.getChannels();
+      const orders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
+      
+      let totalRev = 0;
+      let totalNetProfit = 0;
+      
+      let aggregateCosts = {
+        sourcing: 0,
+        shipping: 0,
+        commission: 0,
+        gst: 0,
+        gateway: 0,
+        ads: 0
+      };
+
+      // Pipeline buckets
+      const pipeline = {
+        'Pending': [], 'Confirmed': [],
+        'Sent to Supplier': [],
+        'Shipped': [],
+        'Delivered': []
+      };
+
+      orders.forEach(order => {
+        const p = OrderFlowEngine.calculateOrderProfit(order, channelsConfig);
+        
+        totalRev += p.revenue;
+        totalNetProfit += p.netProfit;
+        
+        aggregateCosts.sourcing += p.totalSourcingCost;
+        aggregateCosts.shipping += p.shipping + p.packaging;
+        aggregateCosts.commission += p.commission;
+        aggregateCosts.gst += p.gstAmount;
+        aggregateCosts.gateway += p.gatewayFee;
+        aggregateCosts.ads += p.adsCost;
+
+        if (pipeline[order.status]) {
+          pipeline[order.status].push(order);
+        } else if (order.status === 'Pending' || order.status === 'Confirmed') {
+           pipeline['Pending'].push(order);
+        }
+      });
+
+      // Update KPIs
+      document.getElementById('kpi-revenue').textContent = `₹${Math.round(totalRev).toLocaleString('en-IN')}`;
+      document.getElementById('kpi-profit').textContent = `₹${Math.round(totalNetProfit).toLocaleString('en-IN')}`;
+      document.getElementById('kpi-margin').textContent = `${((totalNetProfit / totalRev) * 100).toFixed(1)}%`;
+      document.getElementById('kpi-orders').textContent = orders.length;
+
+      // Render Financial Breakdown
+      const finHtml = `
+        <div>
+          <h4 style="color:var(--text-muted); margin-bottom:0.5rem;">Revenue & Profit</h4>
+          <div class="finance-row"><span class="finance-label">Gross Revenue</span><span class="finance-value">₹${Math.round(totalRev).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row"><span class="finance-label">Total Costs</span><span class="finance-value" style="color:#ef4444;">-₹${Math.round(totalRev - totalNetProfit).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row finance-total"><span class="finance-label">Net Profit</span><span class="finance-value">₹${Math.round(totalNetProfit).toLocaleString('en-IN')}</span></div>
+        </div>
+        <div>
+          <h4 style="color:var(--text-muted); margin-bottom:0.5rem;">Cost Breakdown</h4>
+          <div class="finance-row"><span class="finance-label">Supplier Cost (COGS)</span><span class="finance-value">₹${Math.round(aggregateCosts.sourcing).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row"><span class="finance-label">Platform Commissions</span><span class="finance-value">₹${Math.round(aggregateCosts.commission).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row"><span class="finance-label">GST (18%)</span><span class="finance-value">₹${Math.round(aggregateCosts.gst).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row"><span class="finance-label">Shipping & Packaging</span><span class="finance-value">₹${Math.round(aggregateCosts.shipping).toLocaleString('en-IN')}</span></div>
+          <div class="finance-row"><span class="finance-label">Gateway & Ads</span><span class="finance-value">₹${Math.round(aggregateCosts.gateway + aggregateCosts.ads).toLocaleString('en-IN')}</span></div>
+        </div>
+      `;
+      document.getElementById('financial-breakdown').innerHTML = finHtml;
+
+      // Render Pipeline
+      const renderCard = (order) => {
+        let badgeClass = 'channel-tinyexports';
+        let channelName = 'Tinyexports';
+        if (order.channel === 'amazon') { badgeClass = 'channel-amazon'; channelName = 'Amazon'; }
+        if (order.channel === 'flipkart') { badgeClass = 'channel-flipkart'; channelName = 'Flipkart'; }
+
+        return `
+          <div class="pipeline-card">
+            <div class="pipeline-card-header">
+              <span class="pipeline-card-id">${order.id}</span>
+              <span class="channel-badge ${badgeClass}">${channelName}</span>
+            </div>
+            <div class="pipeline-card-items">${order.items[0].name} ${order.items.length > 1 ? `+${order.items.length-1}` : ''}</div>
+            <div class="pipeline-card-header" style="margin-bottom:0;">
+              <span style="font-size:0.875rem;">${order.customer}</span>
+              <span class="pipeline-card-price">₹${order.amount.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const setCol = (id, arr) => {
+        const col = document.getElementById(id);
+        col.querySelector('.pipeline-count').textContent = arr.length;
+        arr.forEach(o => col.innerHTML += renderCard(o));
+      };
+
+      setCol('col-pending', [...pipeline['Pending'], ...pipeline['Confirmed']]);
+      setCol('col-supplier', pipeline['Sent to Supplier']);
+      setCol('col-shipped', pipeline['Shipped']);
+      setCol('col-delivered', pipeline['Delivered']);
+    });
+  </script>
+</body>
+</html>
