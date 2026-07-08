@@ -27,24 +27,35 @@
         <span>Tinyexports</span>
       </a>
 
-      <div class="header-search" id="headerSearch">
-        <input type="text" placeholder="Search for eco-friendly products, brands & more..." id="headerSearchInput" autocomplete="off">
+      <div class="header-search marketplace-search" id="headerSearch">
+        <select class="search-category-dropdown" aria-label="Select category">
+          <option value="all">All</option>
+          <option value="kitchen">Kitchen</option>
+          <option value="home">Home Decor</option>
+        </select>
+        <input type="text" placeholder="Search eco-friendly products, brands & more..." id="headerSearchInput" autocomplete="off">
         <button class="header-search-btn" id="headerSearchBtn" aria-label="Search">🔍</button>
       </div>
 
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <span class="theme-icon">🌙</span>
-          <span class="action-label">Theme</span>
-        </button>
-        <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
-          <span class="action-icon">♡</span>
-          <span class="action-label">Wishlist</span>
+      <div class="nav-actions marketplace-actions">
+        <a href="#" class="nav-action-btn account-btn" aria-label="Account">
+          <div class="action-text-block">
+            <span class="action-sub">Hello, Sign in</span>
+            <span class="action-main">Account & Lists</span>
+          </div>
         </a>
-        <a href="cart.html" class="nav-action-btn" id="cartBtn" aria-label="Cart">
-          <span class="action-icon">🛒</span>
-          <span class="action-label">Cart</span>
-          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+        <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+          <div class="action-text-block">
+            <span class="action-sub">Returns</span>
+            <span class="action-main">& Wishlist</span>
+          </div>
+        </a>
+        <a href="cart.html" class="nav-action-btn cart-btn-market" id="cartBtn" aria-label="Cart">
+          <span class="action-icon cart-icon-large">🛒</span>
+          <div class="action-text-block">
+            <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+            <span class="action-main">Cart</span>
+          </div>
         </a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
           <span></span><span></span><span></span>
@@ -82,15 +93,15 @@
     <div class="hero-carousel-track" id="heroTrack">
       <!-- Slide 1 -->
       <div class="hero-slide">
-        <div class="hero-slide-bg"></div>
+        <div class="hero-slide-bg" style="background: var(--gradient-primary);"></div>
         <div class="hero-slide-content">
           <div class="hero-text">
-            <div class="hero-tag">🔥 LAUNCH OFFERS LIVE</div>
-            <h1>India's <span class="highlight">Premium</span> Export-Quality Store</h1>
+            <div class="hero-tag" style="background: var(--color-secondary); color: black;">🔥 LAUNCH OFFERS LIVE</div>
+            <h1>India's <span class="highlight" style="color: var(--color-secondary);">Premium</span> Export-Quality Store</h1>
             <p>Curated eco-friendly products at unbeatable prices. Bamboo, cork, coconut shell & more — handcrafted with love, delivered to your doorstep.</p>
             <div class="hero-actions">
               <a href="products.html" class="btn btn-primary btn-lg">Shop Now →</a>
-              <a href="#deals" class="btn btn-secondary btn-lg" style="border-color:rgba(255,255,255,0.3); color:white;">Today's Deals</a>
+              <a href="#deals" class="btn btn-secondary btn-lg">Today's Deals</a>
             </div>
             <div class="hero-stats-row">
               <div class="hero-stat">
@@ -108,43 +119,43 @@
             </div>
           </div>
           <div class="hero-image">
-            <img src="assets/product-1.jpg" alt="Eco-friendly products" style="border-radius: 16px;">
+            <img src="assets/product-1.jpg" alt="Eco-friendly products" style="border-radius: 16px; box-shadow: var(--shadow-lg);">
           </div>
         </div>
       </div>
 
       <!-- Slide 2 -->
       <div class="hero-slide">
-        <div class="hero-slide-bg" style="background: linear-gradient(135deg, #312e81, #1e1b4b);"></div>
+        <div class="hero-slide-bg" style="background: var(--gradient-header);"></div>
         <div class="hero-slide-content">
           <div class="hero-text">
-            <div class="hero-tag">🌱 100% SUSTAINABLE</div>
-            <h1>Up to <span class="highlight">40% Off</span> on Kitchen Essentials</h1>
+            <div class="hero-tag" style="background: var(--color-primary); color: white;">🌱 100% SUSTAINABLE</div>
+            <h1>Up to <span class="highlight" style="color: var(--color-secondary);">40% Off</span> on Kitchen Essentials</h1>
             <p>Replace plastic with beautiful bamboo & coconut shell products. Better for you, better for the planet.</p>
             <div class="hero-actions">
               <a href="products.html?cat=kitchen" class="btn btn-primary btn-lg">Shop Kitchen →</a>
             </div>
           </div>
           <div class="hero-image">
-            <img src="assets/product-4.jpg" alt="Kitchen essentials" style="border-radius: 16px;">
+            <img src="assets/product-4.jpg" alt="Kitchen essentials" style="border-radius: 16px; box-shadow: var(--shadow-lg);">
           </div>
         </div>
       </div>
 
       <!-- Slide 3 -->
       <div class="hero-slide">
-        <div class="hero-slide-bg" style="background: linear-gradient(135deg, #4c1d95, #1e1b4b);"></div>
+        <div class="hero-slide-bg" style="background: var(--bg-header-secondary);"></div>
         <div class="hero-slide-content">
           <div class="hero-text">
-            <div class="hero-tag">✨ NEW ARRIVALS</div>
-            <h1>Premium <span class="highlight">Home Decor</span> Collection</h1>
+            <div class="hero-tag" style="background: var(--color-secondary); color: black;">✨ NEW ARRIVALS</div>
+            <h1>Premium <span class="highlight" style="color: var(--color-primary);">Home Decor</span> Collection</h1>
             <p>Handwoven macramé, recycled glass terrariums & artisan baskets. Transform your space with nature.</p>
             <div class="hero-actions">
               <a href="products.html?cat=home" class="btn btn-primary btn-lg">Explore Collection →</a>
             </div>
           </div>
           <div class="hero-image">
-            <img src="assets/product-7.jpg" alt="Home decor" style="border-radius: 16px;">
+            <img src="assets/product-7.jpg" alt="Home decor" style="border-radius: 16px; box-shadow: var(--shadow-lg);">
           </div>
         </div>
       </div>

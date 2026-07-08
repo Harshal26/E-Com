@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropshipping Research Hub — Tinyexports</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="../admin/admin.css?v=2">
+  <link rel="stylesheet" href="tools.css?v=4">
+</head>
+<body data-page="tools">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="admin-label">Tools</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="../admin/command-center.html" class="admin-nav-item"><span>🎯</span> Command Center</a>
+        <a href="../admin/index.html" class="admin-nav-item"><span>📊</span> Dashboard (Old)</a>
+        <a href="../admin/products.html" class="admin-nav-item"><span>📦</span> Products</a>
+        <a href="../admin/orders.html" class="admin-nav-item"><span>📋</span> Orders</a>
+        <div class="admin-nav-divider"></div>
+        <a href="research.html" class="admin-nav-item"><span>🔍</span> Product Research</a>
+        <a href="calculator.html" class="admin-nav-item"><span>🧮</span> Profit Calculator</a>
+        <a href="dropshipping-research.html" class="admin-nav-item active"><span>🌍</span> Dropshipping Hub</a>
+        <a href="../docs/index.html" class="admin-nav-item"><span>📚</span> Business Docs</a>
+        <a href="../docs/workflows.html" class="admin-nav-item"><span>📐</span> Workflows</a>
+        <div class="admin-nav-divider"></div>
+        <a href="../index.html" class="admin-nav-item"><span>🌐</span> View Store</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size:var(--text-2xl);">🌍 Dropshipping Research Hub</h1>
+          <p style="color:var(--text-muted); font-size:var(--text-sm);">Discover trends, research competitors, and get AI product recommendations.</p>
+        </div>
+      </header>
+
+      <!-- AI Recommendations Widget -->
+      <div class="admin-card" style="border: 2px solid var(--color-primary); background: linear-gradient(to right, rgba(74, 222, 128, 0.05), transparent);">
+        <h3 style="margin-bottom:var(--space-md); display:flex; align-items:center; gap:var(--space-sm);">
+          <span>🤖</span> AI Market Trends Agent
+        </h3>
+        <p style="color:var(--text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-xl);">
+          Analyzing current Indian D2C trends, eco-friendly demand, and Tinyexports metrics...
+        </p>
+        
+        <div class="ai-recommendations" id="aiRecommendations">
+          <!-- Populated by JS -->
+          <div style="text-align:center; padding:var(--space-xl); color:var(--text-muted);">
+            Generating insights...
+          </div>
+        </div>
+        
+        <button type="button" class="btn btn-outline" onclick="generateAIRecommendations()" style="margin-top:var(--space-lg); width: 100%;">
+          🔄 Refresh AI Suggestions
+        </button>
+      </div>
+
+      <!-- Universal Search Hub -->
+      <div class="admin-card">
+        <h3 style="margin-bottom:var(--space-xl);">🔍 Universal Market Search</h3>
+        <p style="color:var(--text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-xl);">
+          Enter a product name to search across major Indian platforms. Popups must be allowed in your browser.
+        </p>
+        
+        <form id="universalSearchForm" onsubmit="event.preventDefault(); simulateMarketResearch();">
+          <div class="form-group" style="display:flex; gap:var(--space-md);">
+            <input type="text" class="form-input" id="searchQuery" placeholder="e.g., Bamboo Toothbrush" required style="flex:1;">
+          </div>
+          
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap; margin-top:var(--space-md);">
+            <button type="submit" class="btn btn-primary">Analyze Product Data</button>
+            <button type="button" class="btn btn-outline" onclick="launchPlatform('amazon')">Open Amazon IN</button>
+            <button type="button" class="btn btn-outline" onclick="launchPlatform('flipkart')">Open Flipkart</button>
+            <button type="button" class="btn btn-outline" onclick="launchPlatform('indiamart')">Open IndiaMART</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Integrated Market Research Dashboard -->
+      <div id="researchDashboard" style="display: none; margin-bottom: var(--space-xl);">
+        <!-- Populated by tools.js simulateMarketResearch() -->
+      </div>
+
+      <!-- Quick Links -->
+      <div class="scorecard-grid">
+        <div class="admin-card">
+          <h3 style="margin-bottom:var(--space-md);">📈 Trending Categories</h3>
+          <ul class="checklist" style="list-style:none; padding:0;">
+            <li class="checklist-item" onclick="window.open('https://www.amazon.in/gp/bestsellers/home-improvement/', '_blank')">
+              <span>🏠</span> Amazon Home & Kitchen Best Sellers
+            </li>
+            <li class="checklist-item" onclick="window.open('https://www.flipkart.com/home-kitchen/pr?sid=j9e', '_blank')">
+              <span>🍳</span> Flipkart Home Trends
+            </li>
+            <li class="checklist-item" onclick="window.open('https://trends.google.com/trends/trendingsearches/daily?geo=IN', '_blank')">
+              <span>📊</span> Google Trends India
+            </li>
+          </ul>
+        </div>
+        
+        <div class="admin-card">
+          <h3 style="margin-bottom:var(--space-md);">🏭 Supplier Discovery</h3>
+          <ul class="checklist" style="list-style:none; padding:0;">
+            <li class="checklist-item" onclick="window.open('https://dir.indiamart.com/industry/eco-friendly-products.html', '_blank')">
+              <span>🌿</span> IndiaMART Eco-Friendly Suppliers
+            </li>
+            <li class="checklist-item" onclick="window.open('https://udaan.com/', '_blank')">
+              <span>📦</span> Udaan B2B Wholesale
+            </li>
+            <li class="checklist-item" onclick="window.open('https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=IN', '_blank')">
+              <span>📱</span> Facebook Ads Library (Competitor Intel)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="tools.js?v=4"></script>
+</body>
+</html>
