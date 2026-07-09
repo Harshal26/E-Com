@@ -5,30 +5,274 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Command Center — Tinyexports</title>
   <link rel="stylesheet" href="../index.css">
-  <link rel="stylesheet" href="admin.css?v=3">
+  <link rel="stylesheet" href="admin.css?v=4">
   <style>
+    /* ===== Channel Badges ===== */
     .channel-badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-weight: 600; }
     .channel-tinyexports { background: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.2); }
     .channel-amazon { background: rgba(249, 115, 22, 0.1); color: #ea580c; border: 1px solid rgba(249, 115, 22, 0.2); }
     .channel-flipkart { background: rgba(59, 130, 246, 0.1); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.2); }
-    
-    .financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
-    .finance-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); }
-    .finance-row:last-child { border-bottom: none; }
-    .finance-label { color: var(--text-muted); }
-    .finance-value { font-weight: 600; }
-    .finance-total { font-size: 1.125rem; font-weight: 700; color: var(--color-primary); border-top: 2px solid var(--border-subtle); padding-top: 0.5rem; margin-top: 0.5rem; }
-    
+
+    /* ===== Product Grid ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-md);
+    }
+    .product-card-emoji {
+      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+    .verdict-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .verdict-keep { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
+    .verdict-review { background: rgba(251, 191, 36, 0.15); color: #d97706; }
+    .verdict-drop { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+    .product-card-name {
+      font-weight: 700;
+      font-size: var(--text-base);
+      margin-bottom: var(--space-xs);
+      color: var(--text-primary);
+    }
+    .product-card-price {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-md);
+    }
+    .product-card-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .product-card-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card-stat-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .product-card-stat-value {
+      font-weight: 700;
+      font-size: var(--text-sm);
+    }
+
+    /* ===== Detail View ===== */
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      margin-bottom: var(--space-lg);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+      border: none;
+      background: var(--bg-secondary);
+    }
+    .detail-back:hover { background: var(--bg-glass); color: var(--text-primary); }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .detail-title { display: flex; align-items: center; gap: var(--space-md); }
+    .detail-title h2 { margin: 0; font-size: var(--text-xl); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+
+    /* ===== Waterfall Chart (CSS-based) ===== */
+    .waterfall { width: 100%; }
+    .waterfall-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 100px;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: var(--text-sm);
+    }
+    .waterfall-row:last-child { border-bottom: none; }
+    .waterfall-label { color: var(--text-secondary); font-weight: 500; }
+    .waterfall-bar-wrap {
+      height: 22px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .waterfall-bar {
+      height: 100%;
+      border-radius: var(--radius-sm);
+      transition: width 0.6s ease;
+    }
+    .waterfall-value { text-align: right; font-weight: 700; font-size: var(--text-sm); }
+
+    .bar-revenue { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .bar-cost { background: linear-gradient(90deg, #ef4444, #f87171); }
+    .bar-profit-positive { background: linear-gradient(90deg, #22c55e, #4ade80); }
+    .bar-profit-negative { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+    /* ===== Platform Table ===== */
+    .platform-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .platform-table th {
+      text-align: left; padding: 0.6rem 0.8rem; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .platform-table td {
+      padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border-subtle);
+    }
+    .platform-table tr:hover td { background: var(--bg-glass); }
+
+    /* ===== AI Verdict Panel ===== */
+    .verdict-panel {
+      padding: var(--space-xl);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-xl);
+    }
+    .verdict-panel-keep {
+      background: rgba(34, 197, 94, 0.05);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .verdict-panel-review {
+      background: rgba(251, 191, 36, 0.05);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .verdict-panel-drop {
+      background: rgba(239, 68, 68, 0.05);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .verdict-panel h3 { margin-top: 0; margin-bottom: var(--space-md); }
+    .verdict-panel p { margin: 0; color: var(--text-secondary); line-height: 1.6; }
+    .verdict-factors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .verdict-factor {
+      background: var(--bg-primary);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .verdict-factor-label { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+    .verdict-factor-value { font-weight: 700; font-size: var(--text-base); margin-top: 0.2rem; }
+
+    /* ===== Orders Mini Table ===== */
+    .orders-mini { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .orders-mini th {
+      text-align: left; padding: 0.5rem; font-size: 0.65rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .orders-mini td { padding: 0.5rem; border-bottom: 1px solid var(--border-subtle); }
+
+    /* ===== Pipeline (Collapsible) ===== */
     .pipeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); overflow-x: auto; padding-bottom: 1rem; }
-    .pipeline-column { background: var(--bg-secondary); border-radius: var(--radius-md); padding: var(--space-md); border: 1px solid var(--border-subtle); min-width: 250px; }
-    .pipeline-column h4 { margin-top: 0; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; display: flex; justify-content: space-between;}
+    .pipeline-column { background: var(--bg-secondary); border-radius: var(--radius-md); padding: var(--space-md); border: 1px solid var(--border-subtle); min-width: 220px; }
+    .pipeline-column h4 { margin-top: 0; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; display: flex; justify-content: space-between; }
     .pipeline-count { background: var(--border-subtle); padding: 0.1rem 0.5rem; border-radius: 99px; color: var(--text-primary); font-weight: 700; }
-    
     .pipeline-card { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-md); margin-bottom: var(--space-sm); box-shadow: var(--shadow-sm); }
     .pipeline-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
     .pipeline-card-id { font-family: monospace; font-size: 0.875rem; font-weight: 600; }
     .pipeline-card-price { font-weight: 700; color: var(--color-primary); }
     .pipeline-card-items { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+    .collapsible-toggle {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      user-select: none;
+    }
+    .collapsible-toggle .arrow { transition: transform 0.2s; }
+    .collapsible-toggle.open .arrow { transform: rotate(90deg); }
+
+    /* ===== Chart Container Fix ===== */
+    .chart-container { position: relative; min-height: 300px; width: 100%; }
+
+    /* ===== Financial Grid ===== */
+    .financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-lg); }
+    .finance-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); }
+    .finance-row:last-child { border-bottom: none; }
+    .finance-label { color: var(--text-muted); }
+    .finance-value { font-weight: 600; }
+    .finance-total { font-size: 1.125rem; font-weight: 700; color: var(--color-primary); border-top: 2px solid var(--border-subtle); padding-top: 0.5rem; margin-top: 0.5rem; }
+
+    /* ===== Search Bar ===== */
+    .search-bar {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 400px;
+      font-size: var(--text-sm);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast);
+    }
+    .search-bar:focus { outline: none; border-color: var(--color-primary); }
+    .search-bar::placeholder { color: var(--text-muted); }
+
+    /* Status badges */
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.4rem; }
+    .status-dot-delivered { background: #22c55e; }
+    .status-dot-shipped { background: #3b82f6; }
+    .status-dot-confirmed, .status-dot-pending { background: #f59e0b; }
+    .status-dot-sent { background: #8b5cf6; }
   </style>
 </head>
 <body data-page="admin">
@@ -58,160 +302,642 @@
 
     <!-- Main Content -->
     <main class="admin-main">
-      <header class="admin-topbar">
-        <div>
-          <h1 style="font-size:var(--text-2xl);">Command Center</h1>
-          <p style="color:var(--text-muted); font-size:var(--text-sm);">Multi-channel dropshipping automation and financial tracker.</p>
-        </div>
-      </header>
 
-      <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #16a34a; padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-xl);">
-        <strong>✅ PURE DROPSHIPPING ACTIVE:</strong> All orders are automatically routed to suppliers. No physical inventory required.
+      <!-- ==================== VIEW 1: PRODUCT OVERVIEW ==================== -->
+      <div id="view-overview">
+        <header class="admin-topbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 style="font-size:var(--text-2xl);">Command Center</h1>
+            <p style="color:var(--text-muted); font-size:var(--text-sm);">Click any product to see its full cost breakdown & AI recommendation.</p>
+          </div>
+          <input type="text" id="filter-search" class="search-bar" placeholder="🔍 Search products...">
+        </header>
+
+        <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #16a34a; padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-xl);">
+          <strong>✅ PURE DROPSHIPPING ACTIVE:</strong> All orders are automatically routed to suppliers. No physical inventory required.
+        </div>
+
+        <!-- KPI Summary -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <span class="admin-stat-label">Total Revenue</span>
+              <span class="admin-stat-value" id="kpi-revenue">₹0</span>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <span class="admin-stat-label">Total Net Profit</span>
+              <span class="admin-stat-value" id="kpi-profit" style="color:var(--color-primary)">₹0</span>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <span class="admin-stat-label">Avg. Margin</span>
+              <span class="admin-stat-value" id="kpi-margin">0%</span>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-info">
+              <span class="admin-stat-label">Total Orders</span>
+              <span class="admin-stat-value" id="kpi-orders">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="admin-card">
+          <h3 style="margin-bottom: 1rem;">Revenue & Profit by Product</h3>
+          <div class="chart-container">
+            <canvas id="overviewChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div style="margin-bottom: var(--space-md);">
+          <h3>Your Products</h3>
+          <p style="color: var(--text-muted); font-size: var(--text-sm);">Click a product to see its full breakdown.</p>
+        </div>
+        <div class="product-grid" id="product-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Pipeline (Collapsible) -->
+        <div class="admin-card">
+          <h3 class="collapsible-toggle" id="pipeline-toggle" onclick="togglePipeline()">
+            <span class="arrow">▶</span> Order Pipeline
+          </h3>
+          <div id="pipeline-content" style="display: none; margin-top: var(--space-lg);">
+            <div class="pipeline-grid" id="pipeline-container">
+              <div class="pipeline-column" id="col-pending">
+                <h4>1. Pending <span class="pipeline-count">0</span></h4>
+              </div>
+              <div class="pipeline-column" id="col-supplier">
+                <h4>2. Sent to Supplier <span class="pipeline-count">0</span></h4>
+              </div>
+              <div class="pipeline-column" id="col-shipped">
+                <h4>3. Shipped <span class="pipeline-count">0</span></h4>
+              </div>
+              <div class="pipeline-column" id="col-delivered">
+                <h4>4. Delivered <span class="pipeline-count">0</span></h4>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- KPI Summary -->
-      <div class="admin-stats-grid">
-        <div class="admin-stat-card">
-          <div class="admin-stat-info">
-            <span class="admin-stat-label">Total Gross Revenue</span>
-            <span class="admin-stat-value" id="kpi-revenue">₹0</span>
-          </div>
-        </div>
-        <div class="admin-stat-card">
-          <div class="admin-stat-info">
-            <span class="admin-stat-label">Total Net Profit</span>
-            <span class="admin-stat-value" id="kpi-profit" style="color:var(--color-primary)">₹0</span>
-          </div>
-        </div>
-        <div class="admin-stat-card">
-          <div class="admin-stat-info">
-            <span class="admin-stat-label">Avg. Profit Margin</span>
-            <span class="admin-stat-value" id="kpi-margin">0%</span>
-          </div>
-        </div>
-        <div class="admin-stat-card">
-          <div class="admin-stat-info">
-            <span class="admin-stat-label">Total Orders</span>
-            <span class="admin-stat-value" id="kpi-orders">0</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Financial Breakdown -->
-      <div class="admin-card">
-        <h3 style="margin-bottom: 1rem;">Per-Penny Financial Tracker (Across All Channels)</h3>
-        <div class="financial-grid" id="financial-breakdown">
+      <!-- ==================== VIEW 2: PRODUCT DETAIL ==================== -->
+      <div id="view-detail" style="display: none;">
+        <button class="detail-back" onclick="showOverview()">← Back to all products</button>
+        <div id="detail-content">
           <!-- Populated by JS -->
         </div>
       </div>
 
-      <!-- Dropshipping Pipeline -->
-      <div class="admin-card">
-        <h3 style="margin-bottom: 1rem;">Automated Dropship Pipeline</h3>
-        <div class="pipeline-grid" id="pipeline-container">
-          <div class="pipeline-column" id="col-pending">
-            <h4>1. Pending / Confirmed <span class="pipeline-count">0</span></h4>
-          </div>
-          <div class="pipeline-column" id="col-supplier">
-            <h4>2. Sent to Supplier <span class="pipeline-count">0</span></h4>
-          </div>
-          <div class="pipeline-column" id="col-shipped">
-            <h4>3. Shipped <span class="pipeline-count">0</span></h4>
-          </div>
-          <div class="pipeline-column" id="col-delivered">
-            <h4>4. Delivered <span class="pipeline-count">0</span></h4>
-          </div>
-        </div>
-      </div>
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="../data/demo-data.js"></script>
   <script src="order-flow.js"></script>
   <script>
+    let allOrders = [];
+    let channelsConfig = null;
+    let productsData = null;
+    let overviewChart = null;
+
+    // Category emoji mapping
+    const categoryEmoji = {
+      kitchen: '🍃', home: '🏡', office: '💼', lifestyle: '🌿'
+    };
+    // Product ID → emoji fallback
+    const productEmojis = {
+      1: '🥢', 2: '🍶', 3: '🗃️', 4: '🥥', 5: '🧘', 6: '🔌',
+      7: '🧶', 8: '🌿', 9: '🐝', 10: '💻', 11: '🧺', 12: '🧽'
+    };
+
     document.addEventListener('DOMContentLoaded', async () => {
-      const channelsConfig = await OrderFlowEngine.getChannels();
-      const orders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
-      
-      let totalRev = 0;
-      let totalNetProfit = 0;
-      
-      let aggregateCosts = {
-        sourcing: 0,
-        shipping: 0,
-        commission: 0,
-        gst: 0,
-        gateway: 0,
-        ads: 0
-      };
+      channelsConfig = await OrderFlowEngine.getChannels();
+      allOrders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
 
-      // Pipeline buckets
-      const pipeline = {
-        'Pending': [], 'Confirmed': [],
-        'Sent to Supplier': [],
-        'Shipped': [],
-        'Delivered': []
-      };
+      // Load products catalog
+      try {
+        const res = await fetch('../data/products.json');
+        productsData = await res.json();
+      } catch (e) {
+        console.error('Failed to load products.json', e);
+        productsData = { products: [] };
+      }
 
-      orders.forEach(order => {
-        const p = OrderFlowEngine.calculateOrderProfit(order, channelsConfig);
-        
-        totalRev += p.revenue;
-        totalNetProfit += p.netProfit;
-        
-        aggregateCosts.sourcing += p.totalSourcingCost;
-        aggregateCosts.shipping += p.shipping + p.packaging;
-        aggregateCosts.commission += p.commission;
-        aggregateCosts.gst += p.gstAmount;
-        aggregateCosts.gateway += p.gatewayFee;
-        aggregateCosts.ads += p.adsCost;
+      document.getElementById('filter-search').addEventListener('input', renderOverview);
 
+      // Setup drag and drop for pipeline
+      document.querySelectorAll('.pipeline-column').forEach(col => {
+        col.addEventListener('dragover', e => e.preventDefault());
+        col.addEventListener('drop', handleDrop);
+      });
+
+      renderOverview();
+    });
+
+    // ========== VIEW 1: OVERVIEW ==========
+    function renderOverview() {
+      const searchTerm = document.getElementById('filter-search').value.toLowerCase();
+
+      // Group orders by productId
+      const productMap = {};
+      allOrders.forEach(order => {
+        order.items.forEach(item => {
+          if (!productMap[item.productId]) {
+            productMap[item.productId] = {
+              productId: item.productId,
+              name: item.name,
+              price: item.price,
+              cost: item.cost,
+              orders: [],
+              totalUnits: 0,
+              totalRevenue: 0,
+              totalProfit: 0,
+              channels: {}
+            };
+          }
+          const pm = productMap[item.productId];
+          pm.orders.push(order);
+          pm.totalUnits += item.qty;
+
+          const profit = OrderFlowEngine.calculateOrderProfit(order, channelsConfig);
+          pm.totalRevenue += profit.revenue;
+          pm.totalProfit += profit.netProfit;
+
+          // Track per-channel
+          if (!pm.channels[order.channel]) {
+            pm.channels[order.channel] = { units: 0, revenue: 0, profit: 0, orders: [] };
+          }
+          pm.channels[order.channel].units += item.qty;
+          pm.channels[order.channel].revenue += profit.revenue;
+          pm.channels[order.channel].profit += profit.netProfit;
+          pm.channels[order.channel].orders.push(order);
+        });
+      });
+
+      const products = Object.values(productMap);
+
+      // Filter
+      const filtered = searchTerm
+        ? products.filter(p => p.name.toLowerCase().includes(searchTerm))
+        : products;
+
+      // Calculate totals for KPIs
+      let totalRev = 0, totalProfit = 0;
+      filtered.forEach(p => { totalRev += p.totalRevenue; totalProfit += p.totalProfit; });
+      const totalOrders = filtered.reduce((s, p) => s + p.orders.length, 0);
+
+      document.getElementById('kpi-revenue').textContent = `₹${Math.round(totalRev).toLocaleString('en-IN')}`;
+      document.getElementById('kpi-profit').textContent = `₹${Math.round(totalProfit).toLocaleString('en-IN')}`;
+      document.getElementById('kpi-margin').textContent = totalRev > 0 ? `${((totalProfit / totalRev) * 100).toFixed(1)}%` : '0%';
+      document.getElementById('kpi-orders').textContent = totalOrders;
+
+      // Render product grid
+      const gridEl = document.getElementById('product-grid');
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center; padding: 2rem;">No products found matching your search.</p>';
+      } else {
+        gridEl.innerHTML = filtered.map(p => {
+          const margin = p.totalRevenue > 0 ? ((p.totalProfit / p.totalRevenue) * 100) : 0;
+          const verdict = generateVerdict(p);
+          const emoji = productEmojis[p.productId] || '📦';
+          const catalogProduct = productsData.products.find(cp => cp.id === p.productId);
+          const catEmoji = catalogProduct ? (categoryEmoji[catalogProduct.category] || '📦') : '📦';
+
+          return `
+            <div class="product-card" onclick="showProductDetail(${p.productId})">
+              <div class="product-card-header">
+                <div class="product-card-emoji">${emoji}</div>
+                <span class="verdict-badge verdict-${verdict.level}">${verdict.badge}</span>
+              </div>
+              <div class="product-card-name">${p.name}</div>
+              <div class="product-card-price">₹${p.price.toLocaleString('en-IN')} per unit · ${Object.keys(p.channels).length} channel${Object.keys(p.channels).length > 1 ? 's' : ''}</div>
+              <div class="product-card-stats">
+                <div class="product-card-stat">
+                  <span class="product-card-stat-label">Units Sold</span>
+                  <span class="product-card-stat-value">${p.totalUnits}</span>
+                </div>
+                <div class="product-card-stat">
+                  <span class="product-card-stat-label">Revenue</span>
+                  <span class="product-card-stat-value">₹${Math.round(p.totalRevenue).toLocaleString('en-IN')}</span>
+                </div>
+                <div class="product-card-stat">
+                  <span class="product-card-stat-label">Profit</span>
+                  <span class="product-card-stat-value" style="color: ${p.totalProfit >= 0 ? '#16a34a' : '#ef4444'}">₹${Math.round(p.totalProfit).toLocaleString('en-IN')}</span>
+                </div>
+                <div class="product-card-stat">
+                  <span class="product-card-stat-label">Margin</span>
+                  <span class="product-card-stat-value" style="color: ${margin >= 20 ? '#16a34a' : margin >= 10 ? '#d97706' : '#ef4444'}">${margin.toFixed(1)}%</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render overview chart
+      renderOverviewChart(filtered);
+
+      // Render pipeline
+      renderPipeline();
+    }
+
+    function renderOverviewChart(products) {
+      const ctx = document.getElementById('overviewChart').getContext('2d');
+      const labels = products.map(p => p.name.length > 18 ? p.name.slice(0, 16) + '…' : p.name);
+      const revData = products.map(p => Math.round(p.totalRevenue));
+      const profData = products.map(p => Math.round(p.totalProfit));
+
+      if (overviewChart) {
+        overviewChart.data.labels = labels;
+        overviewChart.data.datasets[0].data = revData;
+        overviewChart.data.datasets[1].data = profData;
+        overviewChart.update();
+      } else {
+        overviewChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Revenue (₹)',
+                data: revData,
+                backgroundColor: 'rgba(99, 102, 241, 0.7)',
+                borderColor: 'rgba(99, 102, 241, 1)',
+                borderWidth: 1,
+                borderRadius: 6
+              },
+              {
+                label: 'Profit (₹)',
+                data: profData,
+                backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                borderColor: 'rgba(34, 197, 94, 1)',
+                borderWidth: 1,
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ₹${ctx.raw.toLocaleString('en-IN')}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { callback: v => '₹' + v.toLocaleString('en-IN') }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ========== VIEW 2: PRODUCT DETAIL ==========
+    function showProductDetail(productId) {
+      document.getElementById('view-overview').style.display = 'none';
+      document.getElementById('view-detail').style.display = 'block';
+
+      const detailEl = document.getElementById('detail-content');
+      const catalogProduct = productsData.products.find(p => p.id === productId);
+
+      // Gather all orders for this product
+      const productOrders = allOrders.filter(o => o.items.some(i => i.productId === productId));
+      const item0 = productOrders[0]?.items.find(i => i.productId === productId);
+      if (!item0) {
+        detailEl.innerHTML = '<p>No order data for this product.</p>';
+        return;
+      }
+
+      // Per-channel aggregation
+      const channelStats = {};
+      let totalUnits = 0, totalRevenue = 0, totalProfit = 0;
+
+      productOrders.forEach(order => {
+        const item = order.items.find(i => i.productId === productId);
+        const profit = OrderFlowEngine.calculateOrderProfit(order, channelsConfig);
+
+        if (!channelStats[order.channel]) {
+          channelStats[order.channel] = { units: 0, revenue: 0, profit: 0, orders: [], shipping: 0, packaging: 0 };
+        }
+        channelStats[order.channel].units += item.qty;
+        channelStats[order.channel].revenue += profit.revenue;
+        channelStats[order.channel].profit += profit.netProfit;
+        channelStats[order.channel].orders.push(order);
+        channelStats[order.channel].shipping += order.shippingCost || 0;
+        channelStats[order.channel].packaging += order.packagingCost || 0;
+
+        totalUnits += item.qty;
+        totalRevenue += profit.revenue;
+        totalProfit += profit.netProfit;
+      });
+
+      const emoji = productEmojis[productId] || '📦';
+      const productName = catalogProduct ? catalogProduct.name : item0.name;
+      const margin = totalRevenue > 0 ? ((totalProfit / totalRevenue) * 100) : 0;
+      const verdict = generateVerdict({
+        totalRevenue, totalProfit, totalUnits,
+        orders: productOrders,
+        price: item0.price,
+        cost: item0.cost,
+        channels: channelStats,
+        name: productName
+      });
+
+      // === Build waterfall per channel ===
+      const waterfallSections = Object.entries(channelStats).map(([chId, stats]) => {
+        const avgShipping = stats.orders.length > 0 ? stats.shipping / stats.orders.length : 0;
+        const avgPackaging = stats.orders.length > 0 ? stats.packaging / stats.orders.length : 0;
+        const breakdown = OrderFlowEngine.calculatePerUnitBreakdown(
+          item0, chId, channelsConfig, avgShipping, avgPackaging
+        );
+
+        const maxVal = breakdown.sellingPrice;
+        const barPct = (val) => Math.max(2, (val / maxVal) * 100);
+        const channelObj = channelsConfig.channels.find(c => c.id === chId);
+        const channelName = channelObj ? channelObj.name : chId;
+
+        return `
+          <div class="admin-card" style="margin-bottom: var(--space-lg);">
+            <h4 style="margin-top:0; margin-bottom: var(--space-md); display:flex; align-items:center; gap: var(--space-sm);">
+              <span class="channel-badge channel-${chId}">${channelName}</span>
+              Per-Unit Cost Waterfall
+            </h4>
+            <div class="waterfall">
+              <div class="waterfall-row">
+                <span class="waterfall-label">💰 Selling Price</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-revenue" style="width:100%"></div></div>
+                <span class="waterfall-value">₹${Math.round(breakdown.sellingPrice).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">🏭 Supplier Cost</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.supplierCost)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.supplierCost).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">🏪 Commission</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.commission)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.commission).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">🧾 GST (18%)</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.gstAmount)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.gstAmount).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">🚚 Shipping</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.shipping)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.shipping).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">📦 Packaging</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.packaging)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.packaging).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">💳 Gateway Fee</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.gatewayFee)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.gatewayFee).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row">
+                <span class="waterfall-label">📣 Ad Spend</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar bar-cost" style="width:${barPct(breakdown.adsCost)}%"></div></div>
+                <span class="waterfall-value" style="color:#ef4444">-₹${Math.round(breakdown.adsCost).toLocaleString('en-IN')}</span>
+              </div>
+              <div class="waterfall-row" style="border-top: 2px solid var(--border-subtle); padding-top: 0.8rem; margin-top: 0.4rem;">
+                <span class="waterfall-label" style="font-weight:700;">✅ Net Profit</span>
+                <div class="waterfall-bar-wrap"><div class="waterfall-bar ${breakdown.netProfit >= 0 ? 'bar-profit-positive' : 'bar-profit-negative'}" style="width:${barPct(Math.abs(breakdown.netProfit))}%"></div></div>
+                <span class="waterfall-value" style="color: ${breakdown.netProfit >= 0 ? '#16a34a' : '#ef4444'}; font-size: var(--text-base);">₹${Math.round(breakdown.netProfit).toLocaleString('en-IN')}</span>
+              </div>
+              <div style="text-align:right; margin-top:0.5rem; font-size:var(--text-xs); color:var(--text-muted);">
+                Margin: <strong style="color: ${breakdown.profitMargin >= 20 ? '#16a34a' : breakdown.profitMargin >= 10 ? '#d97706' : '#ef4444'}">${breakdown.profitMargin.toFixed(1)}%</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // === Platform comparison table ===
+      const platformRows = Object.entries(channelStats).map(([chId, stats]) => {
+        const channelObj = channelsConfig.channels.find(c => c.id === chId);
+        const channelName = channelObj ? channelObj.name : chId;
+        const chMargin = stats.revenue > 0 ? ((stats.profit / stats.revenue) * 100).toFixed(1) : '0';
+        return `
+          <tr>
+            <td><span class="channel-badge channel-${chId}">${channelName}</span></td>
+            <td>${stats.units}</td>
+            <td>₹${Math.round(stats.revenue).toLocaleString('en-IN')}</td>
+            <td style="color: ${stats.profit >= 0 ? '#16a34a' : '#ef4444'}">₹${Math.round(stats.profit).toLocaleString('en-IN')}</td>
+            <td style="color: ${parseFloat(chMargin) >= 20 ? '#16a34a' : parseFloat(chMargin) >= 10 ? '#d97706' : '#ef4444'}">${chMargin}%</td>
+            <td>${stats.orders.length}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // === Order history ===
+      const orderRows = productOrders.map(o => {
+        const statusDotClass = o.status === 'Delivered' ? 'delivered' : o.status === 'Shipped' ? 'shipped' : o.status === 'Sent to Supplier' ? 'sent' : 'pending';
+        return `
+          <tr>
+            <td><code style="font-size:0.75rem; background:var(--bg-tertiary); padding:0.15rem 0.4rem; border-radius:var(--radius-sm);">${o.id}</code></td>
+            <td>${o.customer}</td>
+            <td><span class="channel-badge channel-${o.channel}">${o.channel}</span></td>
+            <td><span class="status-dot status-dot-${statusDotClass}"></span>${o.status}</td>
+            <td>₹${o.amount.toLocaleString('en-IN')}</td>
+            <td>${new Date(o.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // === Build full detail HTML ===
+      detailEl.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-title">
+            <span style="font-size:2.5rem;">${emoji}</span>
+            <div>
+              <h2>${productName}</h2>
+              <p style="color:var(--text-muted); margin:0; font-size: var(--text-sm);">₹${item0.price.toLocaleString('en-IN')} selling · ₹${item0.cost.toLocaleString('en-IN')} supplier cost · ${totalUnits} units sold</p>
+            </div>
+          </div>
+          <span class="verdict-badge verdict-${verdict.level}" style="font-size:0.85rem; padding: 0.4rem 1rem;">${verdict.badge}</span>
+        </div>
+
+        <!-- AI Verdict Panel -->
+        <div class="verdict-panel verdict-panel-${verdict.level}">
+          <h3>${verdict.icon} AI Recommendation</h3>
+          <p>${verdict.text}</p>
+          <div class="verdict-factors">
+            <div class="verdict-factor">
+              <div class="verdict-factor-label">Profit Margin</div>
+              <div class="verdict-factor-value" style="color: ${margin >= 20 ? '#16a34a' : margin >= 10 ? '#d97706' : '#ef4444'}">${margin.toFixed(1)}%</div>
+            </div>
+            <div class="verdict-factor">
+              <div class="verdict-factor-label">Sales Velocity</div>
+              <div class="verdict-factor-value">${verdict.velocity} orders/week</div>
+            </div>
+            <div class="verdict-factor">
+              <div class="verdict-factor-label">Channels Active</div>
+              <div class="verdict-factor-value">${Object.keys(channelStats).length}</div>
+            </div>
+            <div class="verdict-factor">
+              <div class="verdict-factor-label">Total Profit</div>
+              <div class="verdict-factor-value" style="color: ${totalProfit >= 0 ? '#16a34a' : '#ef4444'}">₹${Math.round(totalProfit).toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Waterfall Charts -->
+        <h3 style="margin-bottom: var(--space-md);">💧 Per-Unit Cost Waterfall (by Channel)</h3>
+        <div class="detail-grid">
+          ${waterfallSections}
+        </div>
+
+        <!-- Platform Comparison -->
+        <div class="admin-card">
+          <h3 style="margin-top:0; margin-bottom: var(--space-md);">📊 Platform Comparison</h3>
+          <div style="overflow-x:auto;">
+            <table class="platform-table">
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                  <th>Profit</th>
+                  <th>Margin</th>
+                  <th>Orders</th>
+                </tr>
+              </thead>
+              <tbody>${platformRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Order History -->
+        <div class="admin-card">
+          <h3 style="margin-top:0; margin-bottom: var(--space-md);">📋 Order History</h3>
+          <div style="overflow-x:auto;">
+            <table class="orders-mini">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>${orderRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function showOverview() {
+      document.getElementById('view-detail').style.display = 'none';
+      document.getElementById('view-overview').style.display = 'block';
+    }
+
+    // ========== AI VERDICT ENGINE ==========
+    function generateVerdict(product) {
+      const margin = product.totalRevenue > 0 ? ((product.totalProfit / product.totalRevenue) * 100) : 0;
+
+      // Calculate velocity: orders per week (based on date range of orders)
+      let velocity = 0;
+      if (product.orders && product.orders.length > 0) {
+        const dates = product.orders.map(o => new Date(o.date).getTime());
+        const minDate = Math.min(...dates);
+        const maxDate = Math.max(...dates);
+        const weeks = Math.max(1, (maxDate - minDate) / (7 * 24 * 60 * 60 * 1000));
+        velocity = (product.orders.length / weeks).toFixed(1);
+      }
+
+      // Score components
+      let marginScore = margin >= 25 ? 3 : margin >= 15 ? 2 : margin >= 5 ? 1 : 0;
+      let velocityScore = velocity >= 2 ? 3 : velocity >= 1 ? 2 : velocity >= 0.5 ? 1 : 0;
+      let channelScore = Object.keys(product.channels || {}).length >= 2 ? 1 : 0;
+
+      const totalScore = marginScore + velocityScore + channelScore;
+      const name = product.name || 'This product';
+
+      // Generate plain-English verdict
+      let level, badge, icon, text;
+
+      if (totalScore >= 5) {
+        level = 'keep';
+        badge = '🟢 Keep Selling';
+        icon = '✅';
+        text = `${name} is performing well with a ${margin.toFixed(1)}% profit margin and ${velocity} orders/week. `;
+        if (Object.keys(product.channels || {}).length >= 2) {
+          text += `It's selling across ${Object.keys(product.channels).length} channels which diversifies your risk. `;
+        }
+        text += `Consider increasing ad spend on your best-performing channel to scale further.`;
+      } else if (totalScore >= 3) {
+        level = 'review';
+        badge = '🟡 Review';
+        icon = '⚠️';
+        text = `${name} has potential but needs attention. `;
+        if (margin < 15) {
+          text += `The profit margin (${margin.toFixed(1)}%) is tight — try negotiating a lower supplier cost or increasing the selling price slightly. `;
+        }
+        if (velocity < 1) {
+          text += `Sales velocity is low at ${velocity} orders/week — consider running a promotional campaign or testing on a new channel. `;
+        }
+        if (Object.keys(product.channels || {}).length < 2) {
+          text += `Currently selling on just 1 channel — listing on Amazon or Flipkart could boost volume.`;
+        }
+      } else {
+        level = 'drop';
+        badge = '🔴 Consider Dropping';
+        icon = '❌';
+        text = `${name} is underperforming. `;
+        if (margin < 5) {
+          text += `The margin is very thin at ${margin.toFixed(1)}% — after accounting for returns and ad costs, you may be losing money. `;
+        }
+        if (velocity < 0.5) {
+          text += `Very few orders (${velocity}/week) suggest low demand. `;
+        }
+        text += `Consider removing this from your catalog and replacing it with a higher-margin alternative. If you want to give it one more shot, try a flash sale to test demand.`;
+      }
+
+      return { level, badge, icon, text, velocity };
+    }
+
+    // ========== PIPELINE ==========
+    function renderPipeline() {
+      const pipeline = { 'Pending': [], 'Confirmed': [], 'Sent to Supplier': [], 'Shipped': [], 'Delivered': [] };
+
+      allOrders.forEach(order => {
         if (pipeline[order.status]) {
           pipeline[order.status].push(order);
         } else if (order.status === 'Pending' || order.status === 'Confirmed') {
-           pipeline['Pending'].push(order);
+          pipeline['Pending'].push(order);
         }
       });
 
-      // Update KPIs
-      document.getElementById('kpi-revenue').textContent = `₹${Math.round(totalRev).toLocaleString('en-IN')}`;
-      document.getElementById('kpi-profit').textContent = `₹${Math.round(totalNetProfit).toLocaleString('en-IN')}`;
-      document.getElementById('kpi-margin').textContent = `${((totalNetProfit / totalRev) * 100).toFixed(1)}%`;
-      document.getElementById('kpi-orders').textContent = orders.length;
-
-      // Render Financial Breakdown
-      const finHtml = `
-        <div>
-          <h4 style="color:var(--text-muted); margin-bottom:0.5rem;">Revenue & Profit</h4>
-          <div class="finance-row"><span class="finance-label">Gross Revenue</span><span class="finance-value">₹${Math.round(totalRev).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row"><span class="finance-label">Total Costs</span><span class="finance-value" style="color:#ef4444;">-₹${Math.round(totalRev - totalNetProfit).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row finance-total"><span class="finance-label">Net Profit</span><span class="finance-value">₹${Math.round(totalNetProfit).toLocaleString('en-IN')}</span></div>
-        </div>
-        <div>
-          <h4 style="color:var(--text-muted); margin-bottom:0.5rem;">Cost Breakdown</h4>
-          <div class="finance-row"><span class="finance-label">Supplier Cost (COGS)</span><span class="finance-value">₹${Math.round(aggregateCosts.sourcing).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row"><span class="finance-label">Platform Commissions</span><span class="finance-value">₹${Math.round(aggregateCosts.commission).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row"><span class="finance-label">GST (18%)</span><span class="finance-value">₹${Math.round(aggregateCosts.gst).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row"><span class="finance-label">Shipping & Packaging</span><span class="finance-value">₹${Math.round(aggregateCosts.shipping).toLocaleString('en-IN')}</span></div>
-          <div class="finance-row"><span class="finance-label">Gateway & Ads</span><span class="finance-value">₹${Math.round(aggregateCosts.gateway + aggregateCosts.ads).toLocaleString('en-IN')}</span></div>
-        </div>
-      `;
-      document.getElementById('financial-breakdown').innerHTML = finHtml;
-
-      // Render Pipeline
       const renderCard = (order) => {
-        let badgeClass = 'channel-tinyexports';
-        let channelName = 'Tinyexports';
+        let badgeClass = 'channel-tinyexports', channelName = 'Tinyexports';
         if (order.channel === 'amazon') { badgeClass = 'channel-amazon'; channelName = 'Amazon'; }
         if (order.channel === 'flipkart') { badgeClass = 'channel-flipkart'; channelName = 'Flipkart'; }
-
         return `
-          <div class="pipeline-card">
+          <div class="pipeline-card" draggable="true" ondragstart="handleDragStart(event)" data-id="${order.id}" style="cursor:grab;">
             <div class="pipeline-card-header">
               <span class="pipeline-card-id">${order.id}</span>
               <span class="channel-badge ${badgeClass}">${channelName}</span>
             </div>
-            <div class="pipeline-card-items">${order.items[0].name} ${order.items.length > 1 ? `+${order.items.length-1}` : ''}</div>
+            <div class="pipeline-card-items">${order.items[0].name}</div>
             <div class="pipeline-card-header" style="margin-bottom:0;">
               <span style="font-size:0.875rem;">${order.customer}</span>
               <span class="pipeline-card-price">₹${order.amount.toLocaleString('en-IN')}</span>
@@ -222,15 +948,51 @@
 
       const setCol = (id, arr) => {
         const col = document.getElementById(id);
+        const h4 = col.querySelector('h4').outerHTML;
+        col.innerHTML = h4 + arr.map(o => renderCard(o)).join('');
         col.querySelector('.pipeline-count').textContent = arr.length;
-        arr.forEach(o => col.innerHTML += renderCard(o));
       };
 
       setCol('col-pending', [...pipeline['Pending'], ...pipeline['Confirmed']]);
       setCol('col-supplier', pipeline['Sent to Supplier']);
       setCol('col-shipped', pipeline['Shipped']);
       setCol('col-delivered', pipeline['Delivered']);
-    });
+    }
+
+    function togglePipeline() {
+      const content = document.getElementById('pipeline-content');
+      const toggle = document.getElementById('pipeline-toggle');
+      if (content.style.display === 'none') {
+        content.style.display = 'block';
+        toggle.classList.add('open');
+      } else {
+        content.style.display = 'none';
+        toggle.classList.remove('open');
+      }
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.closest('.pipeline-card').getAttribute('data-id'));
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const orderId = e.dataTransfer.getData('text/plain');
+      const col = e.target.closest('.pipeline-column');
+      if (!col) return;
+      let newStatus = '';
+      if (col.id === 'col-pending') newStatus = 'Pending';
+      else if (col.id === 'col-supplier') newStatus = 'Sent to Supplier';
+      else if (col.id === 'col-shipped') newStatus = 'Shipped';
+      else if (col.id === 'col-delivered') newStatus = 'Delivered';
+      if (newStatus && orderId) {
+        const success = OrderFlowEngine.updateOrderStatus(orderId, newStatus);
+        if (success) {
+          allOrders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
+          renderOverview();
+        }
+      }
+    }
   </script>
 </body>
 </html>

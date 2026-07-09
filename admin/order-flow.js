@@ -53,6 +53,42 @@ const OrderFlowEngine = {
     };
   },
 
+  /**
+   * Calculate per-unit profit breakdown for a single item on a specific channel.
+   * Used for the waterfall chart in the product deep-dive view.
+   */
+  calculatePerUnitBreakdown: (item, channelId, channelsConfig, shippingCost, packagingCost) => {
+    const channel = channelsConfig.channels.find(c => c.id === channelId);
+    const config = channelsConfig.defaultConfig;
+
+    const sellingPrice = item.price;
+    const supplierCost = item.cost;
+    const commission = sellingPrice * (channel.commissionRate || 0);
+    const gatewayFee = sellingPrice * (channel.gatewayFee || 0);
+    const gstAmount = sellingPrice - (sellingPrice / (1 + config.gstRate));
+    const shipping = shippingCost || 0;
+    const packaging = packagingCost || 0;
+    const adsCost = channel.type === 'own' ? config.defaultAdSpend : 0;
+
+    const totalCost = supplierCost + commission + gatewayFee + gstAmount + shipping + packaging + adsCost;
+    const netProfit = sellingPrice - totalCost;
+    const profitMargin = (netProfit / sellingPrice) * 100;
+
+    return {
+      sellingPrice,
+      supplierCost,
+      commission,
+      gatewayFee,
+      gstAmount,
+      shipping,
+      packaging,
+      adsCost,
+      totalCost,
+      netProfit,
+      profitMargin
+    };
+  },
+
   updateOrderStatus: (orderId, newStatus) => {
     let orders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
     let order = orders.find(o => o.id === orderId);
