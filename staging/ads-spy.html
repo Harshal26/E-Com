@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ads Spy & Trend Discovery — Tinyexports Staging</title>
+  <meta name="description" content="Multi-platform ad intelligence and trending product discovery for Indian dropshippers.">
+  <link rel="stylesheet" href="staging.css">
+</head>
+<body>
+  <div class="stg-layout">
+
+    <!-- Sidebar -->
+    <aside class="stg-sidebar">
+      <div class="stg-sidebar-header">
+        <a href="index.html" class="stg-logo"><span class="stg-logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="stg-badge">Staging</span>
+      </div>
+      <nav class="stg-nav">
+        <span class="stg-nav-section">Staging Tools</span>
+        <a href="ads-spy.html" class="stg-nav-item active"><span>🔍</span> Ads Spy & Trends</a>
+        <a href="platforms-hub.html" class="stg-nav-item"><span>🌐</span> Platforms Hub</a>
+        <a href="shopify-guide.html" class="stg-nav-item"><span>🛒</span> Domain & Shopify</a>
+        <div class="stg-nav-divider"></div>
+        <span class="stg-nav-section">Main Site</span>
+        <a href="../admin/command-center.html" class="stg-nav-item"><span>🎯</span> Command Center</a>
+        <a href="../tools/dropshipping-research.html" class="stg-nav-item"><span>🌍</span> Dropship Hub</a>
+        <a href="../tools/research.html" class="stg-nav-item"><span>📋</span> Product Research</a>
+        <a href="../tools/calculator.html" class="stg-nav-item"><span>🧮</span> Profit Calculator</a>
+        <div class="stg-nav-divider"></div>
+        <a href="../index.html" class="stg-nav-item"><span>🏠</span> View Store</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="stg-main">
+
+      <header class="stg-topbar">
+        <div>
+          <h1>🔍 Ads Spy & Trend Discovery</h1>
+          <p>Search competitor ads, discover trending products, and analyze market opportunities across India.</p>
+        </div>
+        <div class="stg-topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="window.location.reload()">🔄 Refresh</button>
+        </div>
+      </header>
+
+      <!-- Live Stats Strip -->
+      <div class="stat-chips animate-fade-in">
+        <div class="stat-chip">
+          <span class="pulse-dot"></span>
+          <span class="stat-chip-label">Live</span>
+        </div>
+        <div class="stat-chip">
+          <span>📊</span>
+          <span class="stat-chip-value" id="totalAdsTracked">2.4M+</span>
+          <span class="stat-chip-label">Ads Tracked</span>
+        </div>
+        <div class="stat-chip">
+          <span>🇮🇳</span>
+          <span class="stat-chip-value">India</span>
+          <span class="stat-chip-label">Market Focus</span>
+        </div>
+        <div class="stat-chip">
+          <span>⏱️</span>
+          <span class="stat-chip-value" id="lastUpdated">Just now</span>
+          <span class="stat-chip-label">Updated</span>
+        </div>
+      </div>
+
+      <!-- AI Trend Analyzer -->
+      <div class="stg-card stg-card-accent">
+        <h3>🤖 AI Product Trend Analyzer</h3>
+        <p class="stg-card-description">Enter a product to get instant market intelligence — competition level, estimated margins, trend direction, and India-specific viability score.</p>
+
+        <form id="aiAnalyzerForm" onsubmit="event.preventDefault(); analyzeProduct();">
+          <div class="search-hub">
+            <input type="text" class="form-input" id="aiProductInput" placeholder="e.g., Bamboo Toothbrush, Reusable Bags, Desk Organizer..." required>
+            <button type="submit" class="btn btn-primary btn-lg">🧠 Analyze</button>
+          </div>
+        </form>
+
+        <div id="aiResults" class="results-container" style="margin-top: var(--space-xl);"></div>
+      </div>
+
+      <!-- Multi-Platform Ad Search -->
+      <div class="stg-card">
+        <h3>🌐 Multi-Platform Ad Search</h3>
+        <p class="stg-card-description">Search competitor ads across major platforms. Enter a brand, product, or keyword to spy on active campaigns.</p>
+
+        <div class="search-hub">
+          <input type="text" class="form-input" id="adSearchInput" placeholder="Search ads by keyword, brand, or product name...">
+        </div>
+        <div class="search-actions">
+          <button class="btn btn-primary" onclick="searchPlatform('meta')">
+            📘 Meta Ad Library
+          </button>
+          <button class="btn btn-accent" onclick="searchPlatform('tiktok')">
+            🎵 TikTok Creative Center
+          </button>
+          <button class="btn btn-outline" onclick="searchPlatform('google')">
+            🔎 Google Ads Transparency
+          </button>
+          <button class="btn btn-outline" onclick="searchPlatform('amazon')">
+            📦 Amazon India
+          </button>
+          <button class="btn btn-outline" onclick="searchPlatform('flipkart')">
+            🛒 Flipkart
+          </button>
+          <button class="btn btn-outline" onclick="searchPlatform('indiamart')">
+            🏭 IndiaMART
+          </button>
+        </div>
+      </div>
+
+      <!-- Trending Products Radar -->
+      <div class="stg-card">
+        <h3>📈 Trending Products Radar — India</h3>
+        <p class="stg-card-description">Real-time trending product categories based on search volume, social buzz, and marketplace activity.</p>
+
+        <div class="tab-bar" id="trendTabs">
+          <button class="tab-item active" onclick="switchTrendTab('eco')">🌿 Eco-Friendly</button>
+          <button class="tab-item" onclick="switchTrendTab('home')">🏠 Home & Kitchen</button>
+          <button class="tab-item" onclick="switchTrendTab('office')">💼 Office & WFH</button>
+          <button class="tab-item" onclick="switchTrendTab('lifestyle')">✨ Lifestyle</button>
+          <button class="tab-item" onclick="switchTrendTab('seasonal')">🎁 Seasonal</button>
+        </div>
+
+        <div id="trendContent">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Premium Tools Directory -->
+      <div class="stg-card">
+        <h3>🛠️ Premium Spy Tools Directory</h3>
+        <p class="stg-card-description">Subscribe to these paid tools for deeper competitor intelligence and winning product discovery.</p>
+
+        <div class="grid-auto" id="toolsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Free Research Resources -->
+      <div class="stg-card">
+        <h3>📚 Free Research Resources</h3>
+        <p class="stg-card-description">Essential free tools every dropshipper should use before investing in paid subscriptions.</p>
+
+        <div class="grid-3" id="freeToolsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Pro Tips -->
+      <div class="stg-card">
+        <h3>💡 Ad Spy Pro Tips</h3>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">🎯</span>
+          <div>
+            <strong>Don't just copy — analyze.</strong> The best dropshippers use spy tools to understand WHY an ad works: the hook, the offer, and the emotional trigger. Then they create something better, not identical.
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="alert-icon">⏱️</span>
+          <div>
+            <strong>Watch the run duration.</strong> If an ad has been running for 2+ weeks, it's likely profitable. Ads that only last 2-3 days are usually tests that failed. Filter for long-running ads.
+          </div>
+        </div>
+
+        <div class="alert alert-success">
+          <span class="alert-icon">🇮🇳</span>
+          <div>
+            <strong>India-specific insight:</strong> TikTok is banned in India, so PiPiAds data is less relevant. Focus on Meta Ad Library (Facebook/Instagram) and Google Ads — that's where Indian D2C brands spend 80%+ of their budgets.
+          </div>
+        </div>
+
+        <div class="alert alert-danger">
+          <span class="alert-icon">⚠️</span>
+          <div>
+            <strong>The saturation trap:</strong> If a product is easily found in a popular spy tool, thousands of other dropshippers have already seen it. Use these tools to find angles and sub-niches, not just clone winning products.
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="staging.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTrendingProducts('eco');
+      renderPremiumTools();
+      renderFreeTools();
+    });
+  </script>
+</body>
+</html>

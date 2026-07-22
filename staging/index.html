@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staging Hub — Tinyexports</title>
+  <meta name="description" content="Tinyexports staging checkpoint — preview new features before merging to production.">
+  <link rel="stylesheet" href="staging.css">
+  <style>
+    .hub-hero {
+      text-align: center;
+      padding: var(--space-4xl) var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      background: var(--gradient-mesh);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hub-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 70%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 30%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hub-hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-5xl);
+      font-weight: 900;
+      margin-bottom: var(--space-md);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #f1f5f9, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hub-hero p {
+      color: var(--text-secondary);
+      font-size: var(--text-lg);
+      max-width: 600px;
+      margin: 0 auto var(--space-xl);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hub-hero .stg-badge {
+      font-size: var(--text-xs);
+      padding: 0.35rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hub-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    .hub-feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      transition: all var(--transition-base);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hub-feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .hub-feature-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .hub-feature-card:hover::after {
+      opacity: 1;
+    }
+
+    .hub-card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .hub-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-xl);
+      color: var(--text-primary);
+    }
+
+    .hub-card-desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .hub-card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .hub-card-cta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-primary-light);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hub-card-cta svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--transition-fast);
+    }
+
+    .hub-feature-card:hover .hub-card-cta svg {
+      transform: translateX(4px);
+    }
+
+    .hub-disclaimer {
+      text-align: center;
+      padding: var(--space-xl);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .hub-disclaimer strong {
+      color: var(--color-warning);
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-xl);
+      transition: color var(--transition-fast);
+    }
+
+    .hub-back-link:hover {
+      color: var(--color-primary-light);
+    }
+
+    @media (max-width: 768px) {
+      .hub-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-hero h1 {
+        font-size: var(--text-3xl);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stg-main" style="max-width: 1100px; margin: 0 auto;">
+
+    <a href="../index.html" class="hub-back-link">
+      ← Back to Store
+    </a>
+
+    <div class="hub-hero">
+      <h1>Staging Checkpoint</h1>
+      <p>Preview new features before they go live. Nothing here is merged with the main store yet.</p>
+      <span class="stg-badge">🔒 Staging Only</span>
+    </div>
+
+    <div class="hub-card-grid">
+
+      <!-- Ads Spy Tool -->
+      <a href="ads-spy.html" class="hub-feature-card">
+        <div class="hub-card-icon" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(99, 102, 241, 0.05));">
+          🔍
+        </div>
+        <div class="hub-card-title">Ads Spy & Trends</div>
+        <div class="hub-card-desc">
+          Multi-platform ad intelligence dashboard. Search Meta Ad Library, TikTok Creative Center, Google Trends — plus AI-powered product trend analysis.
+        </div>
+        <div class="hub-card-features">
+          <span class="tag">Meta Ads</span>
+          <span class="tag tag-accent">Google Trends</span>
+          <span class="tag tag-success">AI Analysis</span>
+          <span class="tag tag-warning">Competitor Intel</span>
+        </div>
+        <div class="hub-card-cta">
+          Open Dashboard
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Platforms Hub -->
+      <a href="platforms-hub.html" class="hub-feature-card">
+        <div class="hub-card-icon" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.05));">
+          🌐
+        </div>
+        <div class="hub-card-title">Platforms Hub</div>
+        <div class="hub-card-desc">
+          Roposo Clout alternatives + partner platforms for dropshipping, influencer marketing, and social commerce — all available in India.
+        </div>
+        <div class="hub-card-features">
+          <span class="tag tag-accent">Dropshipping</span>
+          <span class="tag">Influencer</span>
+          <span class="tag tag-success">Print-on-Demand</span>
+          <span class="tag tag-warning">Social Commerce</span>
+        </div>
+        <div class="hub-card-cta">
+          Explore Platforms
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Shopify Guide -->
+      <a href="shopify-guide.html" class="hub-feature-card">
+        <div class="hub-card-icon" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));">
+          🛒
+        </div>
+        <div class="hub-card-title">Domain & Shopify</div>
+        <div class="hub-card-desc">
+          Complete guide: buy a domain, connect it to both your custom website and Shopify store, with DNS configuration and traffic strategy.
+        </div>
+        <div class="hub-card-features">
+          <span class="tag tag-success">Domain Setup</span>
+          <span class="tag">DNS Config</span>
+          <span class="tag tag-accent">Shopify</span>
+          <span class="tag tag-warning">Traffic Flow</span>
+        </div>
+        <div class="hub-card-cta">
+          View Guide
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="hub-disclaimer">
+      <strong>⚠️ Staging Checkpoint</strong> — These pages are isolated from the main store.
+      Once you approve, we'll merge selected features into the production codebase.
+    </div>
+
+  </main>
+</body>
+</html>

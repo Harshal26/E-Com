@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain & Shopify Setup Guide — Tinyexports Staging</title>
+  <meta name="description" content="Step-by-step guide: buy a domain, connect to your custom website and Shopify store, configure DNS, and route traffic.">
+  <link rel="stylesheet" href="staging.css">
+</head>
+<body>
+  <div class="stg-layout">
+
+    <!-- Sidebar -->
+    <aside class="stg-sidebar">
+      <div class="stg-sidebar-header">
+        <a href="index.html" class="stg-logo"><span class="stg-logo-icon">📦</span><span>Tinyexports</span></a>
+        <span class="stg-badge">Staging</span>
+      </div>
+      <nav class="stg-nav">
+        <span class="stg-nav-section">Staging Tools</span>
+        <a href="ads-spy.html" class="stg-nav-item"><span>🔍</span> Ads Spy & Trends</a>
+        <a href="platforms-hub.html" class="stg-nav-item"><span>🌐</span> Platforms Hub</a>
+        <a href="shopify-guide.html" class="stg-nav-item active"><span>🛒</span> Domain & Shopify</a>
+        <div class="stg-nav-divider"></div>
+        <span class="stg-nav-section">Main Site</span>
+        <a href="../admin/command-center.html" class="stg-nav-item"><span>🎯</span> Command Center</a>
+        <a href="../tools/dropshipping-research.html" class="stg-nav-item"><span>🌍</span> Dropship Hub</a>
+        <a href="../tools/research.html" class="stg-nav-item"><span>📋</span> Product Research</a>
+        <a href="../tools/calculator.html" class="stg-nav-item"><span>🧮</span> Profit Calculator</a>
+        <div class="stg-nav-divider"></div>
+        <a href="../index.html" class="stg-nav-item"><span>🏠</span> View Store</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="stg-main">
+
+      <header class="stg-topbar">
+        <div>
+          <h1>🛒 Domain & Shopify Setup</h1>
+          <p>Complete guide: buy a domain, connect to both your custom website and Shopify store, and route traffic.</p>
+        </div>
+      </header>
+
+      <!-- Architecture Overview -->
+      <div class="stg-card stg-card-accent">
+        <h3>🏗️ Recommended Architecture</h3>
+        <p class="stg-card-description">One domain, two destinations — your custom website for branding and content, Shopify for selling and checkout.</p>
+
+        <div class="grid-2" style="margin-bottom: var(--space-xl);">
+          <div style="padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--bg-tertiary); border: 1px solid var(--border-subtle); text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: var(--space-md);">🌐</div>
+            <div style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); margin-bottom: var(--space-sm); color: var(--color-primary-light);">tinyexports.in</div>
+            <div style="font-size: var(--text-sm); color: var(--text-secondary);">Custom Website (This Repo)</div>
+            <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-xs); justify-content: center;">
+              <span class="tag">Brand Hub</span>
+              <span class="tag tag-accent">Blog</span>
+              <span class="tag tag-success">Tools</span>
+              <span class="tag tag-warning">Landing Pages</span>
+            </div>
+            <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-md);">Hosted on Vercel / Netlify / GitHub Pages</div>
+          </div>
+          <div style="padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--bg-tertiary); border: 1px solid rgba(16, 185, 129, 0.2); text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: var(--space-md);">🛍️</div>
+            <div style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); margin-bottom: var(--space-sm); color: var(--color-success);">shop.tinyexports.in</div>
+            <div style="font-size: var(--text-sm); color: var(--text-secondary);">Shopify Store</div>
+            <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-xs); justify-content: center;">
+              <span class="tag tag-success">Products</span>
+              <span class="tag">Checkout</span>
+              <span class="tag tag-warning">Payments</span>
+              <span class="tag tag-accent">Orders</span>
+            </div>
+            <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-md);">Hosted on Shopify (₹1,994+/mo)</div>
+          </div>
+        </div>
+
+        <!-- Traffic Flow Diagram -->
+        <div style="padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--bg-secondary); border: 1px solid var(--border-subtle);">
+          <h4 style="font-family: var(--font-display); font-weight: 700; margin-bottom: var(--space-lg); font-size: var(--text-base);">📊 Traffic Flow</h4>
+          <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-lg); flex-wrap: wrap; font-size: var(--text-sm);">
+            <div style="text-align: center; padding: var(--space-md); border-radius: var(--radius-md); background: var(--bg-tertiary); min-width: 120px;">
+              <div>📱 Instagram</div>
+              <div>🔎 Google</div>
+              <div>📧 Email</div>
+            </div>
+            <div style="font-size: var(--text-xl); color: var(--text-muted);">→</div>
+            <div style="text-align: center; padding: var(--space-md); border-radius: var(--radius-md); background: var(--color-primary-bg); border: 1px solid rgba(99, 102, 241, 0.2); min-width: 140px;">
+              <div style="font-weight: 700; color: var(--color-primary-light);">tinyexports.in</div>
+              <div style="font-size: var(--text-xs); color: var(--text-muted);">Brand + Content</div>
+            </div>
+            <div style="font-size: var(--text-xl); color: var(--text-muted);">→</div>
+            <div style="text-align: center; padding: var(--space-md); border-radius: var(--radius-md); background: var(--color-success-bg); border: 1px solid rgba(16, 185, 129, 0.2); min-width: 140px;">
+              <div style="font-weight: 700; color: var(--color-success);">shop.tinyexports.in</div>
+              <div style="font-size: var(--text-xs); color: var(--text-muted);">Buy + Checkout</div>
+            </div>
+            <div style="font-size: var(--text-xl); color: var(--text-muted);">→</div>
+            <div style="text-align: center; padding: var(--space-md); border-radius: var(--radius-md); background: var(--color-warning-bg); min-width: 120px;">
+              <div>💰 Sale</div>
+              <div>📦 Shiprocket</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Buy Domain -->
+      <div class="stg-card">
+        <h3>Step 1: Buy Your Domain</h3>
+
+        <p class="stg-card-description">Compare India-friendly domain registrars. We recommend <code>tinyexports.in</code> for an Indian D2C brand.</p>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Registrar</th>
+              <th>Price (.in/year)</th>
+              <th>DNS Control</th>
+              <th>Free SSL</th>
+              <th>India Billing</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="recommended">
+              <td><strong>⭐ Cloudflare</strong></td>
+              <td>~₹700</td>
+              <td>🏆 Best</td>
+              <td>✅ Yes</td>
+              <td>USD (card)</td>
+              <td>Best DNS + cheapest</td>
+            </tr>
+            <tr>
+              <td><strong>Namecheap</strong></td>
+              <td>~₹800</td>
+              <td>Good</td>
+              <td>✅ Yes</td>
+              <td>USD (card)</td>
+              <td>Easy UI</td>
+            </tr>
+            <tr>
+              <td><strong>BigRock</strong></td>
+              <td>~₹599 (promo)</td>
+              <td>Basic</td>
+              <td>✅ Yes</td>
+              <td>✅ INR</td>
+              <td>Indian billing + UPI</td>
+            </tr>
+            <tr>
+              <td><strong>GoDaddy</strong></td>
+              <td>~₹999</td>
+              <td>Good</td>
+              <td>✅ Yes</td>
+              <td>✅ INR</td>
+              <td>Popular, support in Hindi</td>
+            </tr>
+            <tr>
+              <td><strong>Hostinger</strong></td>
+              <td>~₹699</td>
+              <td>Good</td>
+              <td>✅ Yes</td>
+              <td>✅ INR</td>
+              <td>Hosting + domain bundle</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert alert-success" style="margin-top: var(--space-lg);">
+          <span class="alert-icon">💡</span>
+          <div><strong>Pro tip:</strong> If you want to pay in INR via UPI, go with BigRock or GoDaddy. If you want the best DNS performance and cheapest renewal, use Cloudflare (but you'll need a credit card for USD billing).</div>
+        </div>
+      </div>
+
+      <!-- Step 2: DNS Configuration -->
+      <div class="stg-card">
+        <h3>Step 2: Configure DNS</h3>
+        <p class="stg-card-description">After buying the domain, add these DNS records in your registrar's dashboard:</p>
+
+        <div class="code-block">
+<pre><span class="code-comment"># ─── Root Domain → Your Custom Website (Vercel) ───</span>
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         76.76.21.21
+<span class="code-key">CNAME</span>         <span class="code-value">www</span>       cname.vercel-dns.com
+
+<span class="code-comment"># ─── Subdomain → Shopify Store ───</span>
+<span class="code-key">CNAME</span>         <span class="code-value">shop</span>      shops.myshopify.com
+
+<span class="code-comment"># ─── Email (Optional — Google Workspace) ───</span>
+<span class="code-key">MX Record</span>     <span class="code-value">@</span>         aspmx.l.google.com (Priority: 1)
+<span class="code-key">MX Record</span>     <span class="code-value">@</span>         alt1.aspmx.l.google.com (Priority: 5)</pre>
+        </div>
+
+        <div class="alert alert-warning" style="margin-top: var(--space-lg);">
+          <span class="alert-icon">⏱️</span>
+          <div><strong>DNS propagation takes 1-48 hours.</strong> Usually it's 15-30 minutes with Cloudflare, but up to 48 hours with other registrars. You can check propagation status at <a href="https://dnschecker.org" target="_blank" style="color: var(--color-accent-light);">dnschecker.org</a>.</div>
+        </div>
+
+        <h4 style="font-family: var(--font-display); margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">If using Netlify instead of Vercel:</h4>
+        <div class="code-block">
+<pre><span class="code-comment"># ─── Root Domain → Netlify ───</span>
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         75.2.60.5
+<span class="code-key">CNAME</span>         <span class="code-value">www</span>       [your-site-name].netlify.app</pre>
+        </div>
+
+        <h4 style="font-family: var(--font-display); margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">If using GitHub Pages:</h4>
+        <div class="code-block">
+<pre><span class="code-comment"># ─── Root Domain → GitHub Pages ───</span>
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         185.199.108.153
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         185.199.109.153
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         185.199.110.153
+<span class="code-key">A Record</span>      <span class="code-value">@</span>         185.199.111.153
+<span class="code-key">CNAME</span>         <span class="code-value">www</span>       [username].github.io</pre>
+        </div>
+      </div>
+
+      <!-- Step 3: Connect Shopify -->
+      <div class="stg-card">
+        <h3>Step 3: Connect Shopify Subdomain</h3>
+        <p class="stg-card-description">After adding the CNAME record for <code>shop</code>, tell Shopify about it:</p>
+
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Go to Shopify Admin</h4>
+            <p>Log in at <code>your-store.myshopify.com/admin</code> → Navigate to <strong>Settings → Domains</strong></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Connect Existing Domain</h4>
+            <p>Click <strong>"Connect existing domain"</strong> and enter: <code>shop.tinyexports.in</code></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Verify DNS</h4>
+            <p>Shopify will check that your CNAME record is pointing to <code>shops.myshopify.com</code>. This may take a few minutes. Once verified, Shopify auto-generates a free SSL certificate.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Set as Primary (Optional)</h4>
+            <p>If you want <code>shop.tinyexports.in</code> to be the primary Shopify domain (instead of <code>your-store.myshopify.com</code>), click <strong>"Set as primary"</strong> in Shopify domain settings.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Integration Approach -->
+      <div class="stg-card">
+        <h3>Step 4: Choose Your Integration Approach</h3>
+        <p class="stg-card-description">How your custom website and Shopify store work together:</p>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Difficulty</th>
+              <th>Cost</th>
+              <th>Design Control</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="recommended">
+              <td><strong>⭐ A: Subdomain + Links</strong></td>
+              <td>🟢 Easy</td>
+              <td>Shopify plan only</td>
+              <td>Full (separate sites)</td>
+              <td>MVP — fastest to launch</td>
+            </tr>
+            <tr>
+              <td><strong>B: Shopify Buy Button</strong></td>
+              <td>🟡 Medium</td>
+              <td>Shopify Starter ₹399/mo</td>
+              <td>Limited (widget)</td>
+              <td>Selling few products on blog</td>
+            </tr>
+            <tr>
+              <td><strong>C: Storefront API (Headless)</strong></td>
+              <td>🔴 Hard</td>
+              <td>Dev time + Shopify plan</td>
+              <td>🏆 Total control</td>
+              <td>Scale 500+ orders/month</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert alert-success" style="margin-top: var(--space-lg);">
+          <span class="alert-icon">✅</span>
+          <div><strong>Our recommendation: Start with Option A.</strong> It takes 30 minutes to set up, gets you selling immediately, and you can always upgrade to headless later. Focus on getting your first 100 orders, not the tech stack.</div>
+        </div>
+      </div>
+
+      <!-- Step 5: Website Changes -->
+      <div class="stg-card">
+        <h3>Step 5: Update Your Website CTAs</h3>
+        <p class="stg-card-description">Once Shopify is live, update buttons on your custom website to redirect customers to the shop:</p>
+
+        <div class="code-block">
+<pre><span class="code-comment">&lt;!-- Before: Links to internal pages --&gt;</span>
+<span class="code-key">&lt;a</span> href="products.html" class="btn"<span class="code-key">&gt;</span>Shop Now<span class="code-key">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- After: Links to Shopify subdomain --&gt;</span>
+<span class="code-key">&lt;a</span> href="<span class="code-value">https://shop.tinyexports.in</span>" class="btn"<span class="code-key">&gt;</span>Shop Now<span class="code-key">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Deep-link to specific product --&gt;</span>
+<span class="code-key">&lt;a</span> href="<span class="code-value">https://shop.tinyexports.in/products/bamboo-cutlery</span>" class="btn"<span class="code-key">&gt;</span>Buy Bamboo Cutlery<span class="code-key">&lt;/a&gt;</span></pre>
+        </div>
+
+        <div class="alert alert-info" style="margin-top: var(--space-lg);">
+          <span class="alert-icon">💡</span>
+          <div><strong>Tip:</strong> Keep your custom website as the brand hub — blog posts, brand story, tools, contact. Let Shopify handle the buying experience. This gives you the best of both worlds.</div>
+        </div>
+      </div>
+
+      <!-- Traffic Strategy -->
+      <div class="stg-card">
+        <h3>📈 Traffic Diversion Strategy</h3>
+        <p class="stg-card-description">How to route traffic effectively between your custom website and Shopify store:</p>
+
+        <div class="grid-2">
+          <div style="padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--bg-tertiary); border: 1px solid var(--border-subtle);">
+            <h4 style="font-family: var(--font-display); margin-bottom: var(--space-md);">🎯 Send to <span style="color: var(--color-primary-light);">tinyexports.in</span></h4>
+            <ul style="font-size: var(--text-sm); color: var(--text-secondary); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li>📝 Blog / SEO content traffic</li>
+              <li>📱 Instagram bio link</li>
+              <li>📧 Newsletter signups</li>
+              <li>🏷️ Brand awareness campaigns</li>
+              <li>📊 About / Story / Mission</li>
+              <li>🔧 Tools (calculator, research)</li>
+            </ul>
+          </div>
+          <div style="padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--bg-tertiary); border: 1px solid rgba(16, 185, 129, 0.2);">
+            <h4 style="font-family: var(--font-display); margin-bottom: var(--space-md);">🛍️ Send to <span style="color: var(--color-success);">shop.tinyexports.in</span></h4>
+            <ul style="font-size: var(--text-sm); color: var(--text-secondary); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li>🛒 "Shop Now" buttons everywhere</li>
+              <li>📦 Product-specific ad campaigns</li>
+              <li>🔄 Google Shopping feed</li>
+              <li>💸 Retargeting ads (cart abandoners)</li>
+              <li>📱 WhatsApp product links</li>
+              <li>🎁 Sale / discount landing pages</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-top: var(--space-xl);">
+          <span class="alert-icon">📊</span>
+          <div><strong>UTM tracking is critical.</strong> Tag all links with UTM parameters to know which channel drives sales. Example: <code>shop.tinyexports.in?utm_source=instagram&utm_medium=bio&utm_campaign=july2026</code></div>
+        </div>
+      </div>
+
+      <!-- Shopify Apps Checklist -->
+      <div class="stg-card">
+        <h3>📱 Essential Shopify Apps for India</h3>
+        <p class="stg-card-description">Install these on your Shopify store for a complete India D2C setup:</p>
+
+        <div class="grid-auto" id="shopifyAppsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Costs Summary -->
+      <div class="stg-card">
+        <h3>💰 Monthly Cost Breakdown</h3>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Monthly Cost</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Domain (tinyexports.in)</td>
+              <td>~₹60/mo (₹700/year)</td>
+              <td>One-time annual payment</td>
+            </tr>
+            <tr>
+              <td>Custom website hosting (Vercel)</td>
+              <td>₹0</td>
+              <td>Free tier covers most needs</td>
+            </tr>
+            <tr>
+              <td>Shopify Basic Plan</td>
+              <td>₹1,994/mo</td>
+              <td>Includes checkout + payments</td>
+            </tr>
+            <tr>
+              <td>Shiprocket</td>
+              <td>₹0 base + per shipment</td>
+              <td>~₹30-80 per shipment</td>
+            </tr>
+            <tr>
+              <td>Razorpay (payment gateway)</td>
+              <td>2% + GST per transaction</td>
+              <td>Or use Shopify Payments</td>
+            </tr>
+            <tr>
+              <td>WhatsApp (Interakt)</td>
+              <td>₹999/mo</td>
+              <td>For COD verification + support</td>
+            </tr>
+            <tr style="font-weight: 700; background: var(--color-primary-bg);">
+              <td><strong>Total Fixed Costs</strong></td>
+              <td><strong>~₹3,053/mo</strong></td>
+              <td>+ variable shipping & gateway fees</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert alert-success" style="margin-top: var(--space-lg);">
+          <span class="alert-icon">💡</span>
+          <div><strong>Break-even math:</strong> At ₹3,053/mo fixed cost and 35% gross margin, you need ~₹8,723 in monthly revenue (about 7 orders at ₹1,200 AOV) just to cover platform costs. Very achievable!</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="staging.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderShopifyApps();
+    });
+  </script>
+</body>
+</html>
