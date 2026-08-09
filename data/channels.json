@@ -8,6 +8,13 @@
       "gatewayFee": 0.02
     },
     {
+      "id": "shopify",
+      "name": "Shopify Store (shop.tinyexports.in)",
+      "type": "sales_engine",
+      "commissionRate": 0.02,
+      "gatewayFee": 0.02
+    },
+    {
       "id": "amazon",
       "name": "Amazon.in",
       "type": "marketplace",

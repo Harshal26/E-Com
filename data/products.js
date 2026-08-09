@@ -1,9 +1,29 @@
-﻿window.Tinyexports_PRODUCTS={
+window.Tinyexports_PRODUCTS={
   "categories": [
-    { "id": "kitchen", "name": "Kitchen & Dining", "icon": "🍃", "count": 4 },
-    { "id": "home", "name": "Home Decor", "icon": "🏡", "count": 3 },
-    { "id": "office", "name": "Office & Desk", "icon": "💼", "count": 3 },
-    { "id": "lifestyle", "name": "Lifestyle", "icon": "🌿", "count": 2 }
+    {
+      "id": "kitchen",
+      "name": "Kitchen & Dining",
+      "icon": "🍃",
+      "count": 4
+    },
+    {
+      "id": "home",
+      "name": "Home Decor",
+      "icon": "🏡",
+      "count": 3
+    },
+    {
+      "id": "office",
+      "name": "Office & Desk",
+      "icon": "💼",
+      "count": 3
+    },
+    {
+      "id": "lifestyle",
+      "name": "Lifestyle",
+      "icon": "🌿",
+      "count": 2
+    }
   ],
   "products": [
     {
@@ -15,7 +35,9 @@
       "originalPrice": 1499,
       "discount": 40,
       "image": "assets/product-1.jpg",
-      "images": ["assets/product-1.jpg"],
+      "images": [
+        "assets/product-1.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.6,
@@ -43,7 +65,9 @@
       "originalPrice": 1999,
       "discount": 35,
       "image": "assets/product-2.jpg",
-      "images": ["assets/product-2.jpg"],
+      "images": [
+        "assets/product-2.jpg"
+      ],
       "badge": "new",
       "badgeText": "New",
       "rating": 4.8,
@@ -71,7 +95,9 @@
       "originalPrice": 2499,
       "discount": 28,
       "image": "assets/product-3.jpg",
-      "images": ["assets/product-3.jpg"],
+      "images": [
+        "assets/product-3.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.7,
@@ -99,7 +125,9 @@
       "originalPrice": 1799,
       "discount": 33,
       "image": "assets/product-4.jpg",
-      "images": ["assets/product-4.jpg"],
+      "images": [
+        "assets/product-4.jpg"
+      ],
       "badge": "sale",
       "badgeText": "33% Off",
       "rating": 4.5,
@@ -127,7 +155,9 @@
       "originalPrice": 4499,
       "discount": 33,
       "image": "assets/product-5.jpg",
-      "images": ["assets/product-5.jpg"],
+      "images": [
+        "assets/product-5.jpg"
+      ],
       "badge": "sale",
       "badgeText": "33% Off",
       "rating": 4.9,
@@ -147,34 +177,6 @@
       "featured": false
     },
     {
-      "id": 6,
-      "name": "Bamboo Wireless Charging Pad",
-      "slug": "bamboo-wireless-charging-pad",
-      "category": "office",
-      "price": 1499,
-      "originalPrice": 2199,
-      "discount": 32,
-      "image": "assets/product-6.jpg",
-      "images": ["assets/product-6.jpg"],
-      "badge": "new",
-      "badgeText": "New",
-      "rating": 4.4,
-      "reviewCount": 156,
-      "description": "Sleek bamboo wireless charging pad compatible with all Qi-enabled devices. Fast 15W charging with LED indicator. Combines technology with sustainable aesthetics.",
-      "features": [
-        "15W fast wireless charging",
-        "Compatible with all Qi devices",
-        "Natural bamboo surface",
-        "Anti-slip silicone base",
-        "LED charging indicator",
-        "USB-C powered (cable included)"
-      ],
-      "weight": "120g",
-      "material": "Bamboo + Recycled Plastic",
-      "inStock": true,
-      "featured": false
-    },
-    {
       "id": 7,
       "name": "Jute & Cotton Macramé Wall Hanging",
       "slug": "jute-cotton-macrame-wall-hanging",
@@ -183,7 +185,9 @@
       "originalPrice": 2299,
       "discount": 30,
       "image": "assets/product-7.jpg",
-      "images": ["assets/product-7.jpg"],
+      "images": [
+        "assets/product-7.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.7,
@@ -211,7 +215,9 @@
       "originalPrice": 2799,
       "discount": 32,
       "image": "assets/product-8.jpg",
-      "images": ["assets/product-8.jpg"],
+      "images": [
+        "assets/product-8.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.6,
@@ -239,7 +245,9 @@
       "originalPrice": 1199,
       "discount": 33,
       "image": "assets/product-9.jpg",
-      "images": ["assets/product-9.jpg"],
+      "images": [
+        "assets/product-9.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.5,
@@ -267,7 +275,9 @@
       "originalPrice": 3299,
       "discount": 33,
       "image": "assets/product-10.jpg",
-      "images": ["assets/product-10.jpg"],
+      "images": [
+        "assets/product-10.jpg"
+      ],
       "badge": "new",
       "badgeText": "New",
       "rating": 4.8,
@@ -295,7 +305,9 @@
       "originalPrice": 1999,
       "discount": 30,
       "image": "assets/product-11.jpg",
-      "images": ["assets/product-11.jpg"],
+      "images": [
+        "assets/product-11.jpg"
+      ],
       "badge": "eco",
       "badgeText": "🌱 Eco",
       "rating": 4.6,
@@ -323,7 +335,9 @@
       "originalPrice": 699,
       "discount": 36,
       "image": "assets/product-12.jpg",
-      "images": ["assets/product-12.jpg"],
+      "images": [
+        "assets/product-12.jpg"
+      ],
       "badge": "sale",
       "badgeText": "36% Off",
       "rating": 4.3,
@@ -341,7 +355,37 @@
       "material": "Natural Loofah",
       "inStock": true,
       "featured": false
+    },
+    {
+      "id": 13,
+      "name": "Kitchen Zero-Waste Starter Kit (3-in-1 Bundle)",
+      "slug": "kitchen-zero-waste-starter-kit",
+      "category": "kitchen",
+      "price": 1799,
+      "originalPrice": 2147,
+      "discount": 16,
+      "image": "assets/product-1.jpg",
+      "images": [
+        "assets/product-1.jpg",
+        "assets/product-9.jpg",
+        "assets/product-12.jpg"
+      ],
+      "badge": "sale",
+      "badgeText": "Save ₹348",
+      "rating": 4.9,
+      "reviewCount": 620,
+      "description": "Complete kitchen sustainability bundle! Includes Bamboo Cutlery Set, 5 Organic Beeswax Food Wraps, and 6 Natural Loofah Sponges. Save ₹348 compared to buying individually.",
+      "features": [
+        "Includes 8-pc Bamboo Cutlery Set + pouch",
+        "5 Organic Beeswax Food Wraps (assorted sizes)",
+        "6 Natural Loofah Sponges",
+        "Zero plastic — 100% biodegradable",
+        "Ideal eco-friendly gift box"
+      ],
+      "weight": "500g",
+      "material": "Bamboo + Cotton + Beeswax + Loofah",
+      "inStock": true,
+      "featured": true
     }
   ]
-}
-;
+};

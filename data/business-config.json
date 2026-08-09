@@ -1,4 +1,4 @@
-﻿{
+{
   "brand": {
     "name": "Tinyexports",
     "tagline": "India's trusted marketplace for premium eco-friendly home, kitchen & lifestyle products",
@@ -11,7 +11,7 @@
   },
   "businessModel": {
     "type": "D2C curated marketplace",
-    "phase": "MVP — prototype storefront (local demo orders)",
+    "phase": "Dual-channel launch (Shopify + Custom Storefront)",
     "revenueStreams": [
       "Product sales (primary)",
       "Bundle upsells",
