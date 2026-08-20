@@ -1,7 +1,7 @@
-﻿# Tinyexports Strategy Review
+﻿# Inovistics Strategy Review
 
 **Reviewer role:** India D2C E-commerce Expert  
-**Brand:** Tinyexports — Sustainable lifestyle D2C  
+**Brand:** Inovistics — Sustainable lifestyle D2C  
 **Date:** June 2025  
 **Stage:** Pre-launch MVP (prototype storefront built)
 
@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-Tinyexports has a **strong brand positioning** in a growing Indian market. Your storefront, product curation, and internal tools (profit calculator, research scorecard) are ahead of most first-time founders. However, the business is **not yet operationally live** — orders, payments, and logistics are simulated. Before pitching investors or running ads, you need to close the gap between a beautiful demo and a working business.
+Inovistics has a **strong brand positioning** in a growing Indian market. Your storefront, product curation, and internal tools (profit calculator, research scorecard) are ahead of most first-time founders. However, the business is **not yet operationally live** — orders, payments, and logistics are simulated. Before pitching investors or running ads, you need to close the gap between a beautiful demo and a working business.
 
 **Overall score: 6.5 / 10** (strong foundation, execution gaps)
 
@@ -171,7 +171,7 @@ Run your calculator on each SKU. Summary based on estimated costs in `suppliers.
 - Influencer seeding (micro-influencers, ₹5K–₹15K per reel)
 - Email/WhatsApp retention flows
 
-### Phase 3 (Month 7–12): Expand — "Tinyexports Plus"
+### Phase 3 (Month 7–12): Expand — "Inovistics Plus"
 
 - Subscription eco-box (quarterly)
 - Corporate gifting B2B channel
@@ -286,7 +286,7 @@ You asked about **Shopify partners**. Here is the honest comparison:
 
 ## Final Verdict
 
-**Tinyexports is a viable India D2C business** with the right execution sequence. Your biggest mistake would be spending more time polishing the website before getting 10 real paying customers. Your biggest strength is the combination of brand clarity, India-specific checkout logic, and founder tools that show you understand unit economics.
+**Inovistics is a viable India D2C business** with the right execution sequence. Your biggest mistake would be spending more time polishing the website before getting 10 real paying customers. Your biggest strength is the combination of brand clarity, India-specific checkout logic, and founder tools that show you understand unit economics.
 
 **Do this week:** Register GST, order 3 product samples, pick Shopify vs Razorpay path, and set a **launch date within 30 days**.
 

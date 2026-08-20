@@ -1,23 +1,32 @@
-﻿{
+{
   "sourcingModel": "Curated D2C — buy from Indian suppliers/artisans, hold small inventory, ship from Delhi NCR warehouse",
   "supplierTypes": [
     {
       "id": "artisan-direct",
       "name": "Artisan Direct",
       "description": "Buy from craft clusters (Kerala, Odisha, Assam). Higher story value, variable MOQ.",
-      "examples": ["Kerala coconut shell artisans", "Odisha sabai grass weavers"]
+      "examples": [
+        "Kerala coconut shell artisans",
+        "Odisha sabai grass weavers"
+      ]
     },
     {
       "id": "indiamart-wholesale",
       "name": "IndiaMART / TradeIndia Wholesale",
       "description": "Standardized SKUs (bamboo, cork, glass). Compare 3+ suppliers before sampling.",
-      "platforms": ["IndiaMART", "TradeIndia", "Udaan (B2B)"]
+      "platforms": [
+        "IndiaMART",
+        "TradeIndia",
+        "Udaan (B2B)"
+      ]
     },
     {
       "id": "brand-distributor",
       "name": "Eco Brand Distributor",
       "description": "Authorized distributors for established eco brands (beeswax wraps, borosilicate bottles).",
-      "examples": ["Local eco-brand stockists in Delhi/Mumbai"]
+      "examples": [
+        "Local eco-brand stockists in Delhi/Mumbai"
+      ]
     }
   ],
   "logisticsPartners": [
@@ -56,137 +65,171 @@
     "core": {
       "platform": "Shopify Basic/Shopify plan (India)",
       "theme": "Dawn (free) or paid eco-theme",
-      "domain": "Tinyexports.in"
+      "domain": "inovistics.com"
     },
     "apps": [
-      { "name": "Shiprocket", "category": "Shipping & fulfillment", "purpose": "Auto AWB, tracking, COD reconciliation" },
-      { "name": "Razorpay Payment Links", "category": "Payments", "purpose": "UPI + cards if not using Shopify Payments" },
-      { "name": "Judge.me / Loox", "category": "Reviews", "purpose": "Real customer reviews (replace demo ratings)" },
-      { "name": "Interakt / WATI", "category": "WhatsApp", "purpose": "Order confirm, COD verify, support" },
-      { "name": "Plug in SEO", "category": "SEO", "purpose": "Product meta, sitemap" },
-      { "name": "ReConvert", "category": "Upsell", "purpose": "Post-purchase bundles" }
+      {
+        "name": "Shiprocket",
+        "category": "Shipping & fulfillment",
+        "purpose": "Auto AWB, tracking, COD reconciliation"
+      },
+      {
+        "name": "Razorpay Payment Links",
+        "category": "Payments",
+        "purpose": "UPI + cards if not using Shopify Payments"
+      },
+      {
+        "name": "Judge.me / Loox",
+        "category": "Reviews",
+        "purpose": "Real customer reviews (replace demo ratings)"
+      },
+      {
+        "name": "Interakt / WATI",
+        "category": "WhatsApp",
+        "purpose": "Order confirm, COD verify, support"
+      },
+      {
+        "name": "Plug in SEO",
+        "category": "SEO",
+        "purpose": "Product meta, sitemap"
+      },
+      {
+        "name": "ReConvert",
+        "category": "Upsell",
+        "purpose": "Post-purchase bundles"
+      }
     ]
   },
   "productSourcing": [
     {
       "productId": 1,
-      "productName": "Bamboo Cutlery Travel Set",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Assam / Uttar Pradesh bamboo units",
-      "estimatedCost": 280,
-      "moq": 50,
-      "leadTimeDays": 7,
-      "notes": "Verify BIS/food-contact certification for cutlery"
+      "productName": "Switchers Airtight Storage Container Set (Pack of 6, 1250 ML)",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 687.15,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: A353212463. Place order on baapstore.com when received."
     },
     {
       "productId": 2,
-      "productName": "Borosilicate Glass Water Bottle",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Gujarat / Maharashtra glass manufacturers",
-      "estimatedCost": 450,
-      "moq": 24,
-      "leadTimeDays": 10,
-      "notes": "High breakage risk — invest in bubble mailers"
+      "productName": "Double Wall Insulated Stainless Steel Water Bottle (1000 ML)",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 586.63,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: BSB295IYYYWB_HL_1000. Place order on baapstore.com when received."
     },
     {
       "productId": 3,
-      "productName": "Wooden Desk Organizer — Walnut",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Saharanpur / Jodhpur wood craft",
-      "estimatedCost": 650,
-      "moq": 20,
-      "leadTimeDays": 14,
-      "notes": "QC each piece for splinters and finish"
+      "productName": "9 in 1 Cordless Electric Spin Scrubber",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 662.86,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101153. Place order on baapstore.com when received."
     },
     {
       "productId": 4,
-      "productName": "Coconut Shell Bowl Set (4 Pcs)",
-      "supplierType": "artisan-direct",
-      "sourceRegion": "Kerala artisan cooperatives",
-      "estimatedCost": 380,
-      "moq": 30,
-      "leadTimeDays": 12,
-      "notes": "Strong brand story — highlight on product page"
+      "productName": "Automatic Sink Glass Rinser & Cup Cleaner",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 397.71,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: BSB274HD1011. Place order on baapstore.com when received."
     },
     {
       "productId": 5,
-      "productName": "Cork Yoga Mat — Premium",
-      "supplierType": "brand-distributor",
-      "sourceRegion": "Mumbai / Bangalore eco fitness suppliers",
-      "estimatedCost": 1200,
-      "moq": 10,
-      "leadTimeDays": 7,
-      "notes": "Heavy SKU — shipping cost matters; price accordingly"
+      "productName": "Modular Airtight Storage Container Set (Pack of 4, 500 ML)",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 490.54,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: A353212454. Place order on baapstore.com when received."
     },
     {
       "productId": 6,
-      "productName": "Bamboo Wireless Charging Pad",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Shenzhen via Indian importers OR domestic electronics OEM",
-      "estimatedCost": 550,
-      "moq": 20,
-      "leadTimeDays": 15,
-      "notes": "Requires BIS compliance for electronics — critical"
+      "productName": "Dining Table Round Placemats Set (Cream, 4 Pcs)",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 206.44,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: A2482462184. Place order on baapstore.com when received."
     },
     {
       "productId": 7,
-      "productName": "Jute & Cotton Macramé Wall Hanging",
-      "supplierType": "artisan-direct",
-      "sourceRegion": "Rajasthan / West Bengal home decor clusters",
-      "estimatedCost": 420,
-      "moq": 15,
-      "leadTimeDays": 10,
-      "notes": "Instagram-friendly — prioritize photography"
+      "productName": "Smart Ambient Jellyfish Lava Lamp",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 773.33,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101241. Place order on baapstore.com when received."
     },
     {
       "productId": 8,
-      "productName": "Recycled Glass Terrarium Planter",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Firozabad glass / Delhi decor wholesalers",
-      "estimatedCost": 720,
-      "moq": 12,
-      "leadTimeDays": 10,
-      "notes": "Fragile — ship with foam corners"
+      "productName": "Minimalist USB Charging Touch Table Lamp",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 718.1,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101248. Place order on baapstore.com when received."
     },
     {
       "productId": 9,
-      "productName": "Organic Beeswax Food Wraps (Set of 5)",
-      "supplierType": "brand-distributor",
-      "sourceRegion": "Indian organic kitchen brands",
-      "estimatedCost": 220,
-      "moq": 40,
-      "leadTimeDays": 5,
-      "notes": "Repeat purchase SKU — good for subscriptions later"
+      "productName": "Smart Wireless Pocket Mini Thermal Printer",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 585.52,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101151. Place order on baapstore.com when received."
     },
     {
       "productId": 10,
-      "productName": "Bamboo Laptop Stand — Adjustable",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Delhi NCR / Bangalore office accessory suppliers",
-      "estimatedCost": 780,
-      "moq": 15,
-      "leadTimeDays": 8,
-      "notes": "Strong office/work-from-home demand"
+      "productName": "Sunset Projector Humidifier & Diffuser",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 552.38,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101247. Place order on baapstore.com when received."
     },
     {
       "productId": 11,
-      "productName": "Handwoven Sabai Grass Basket Set",
-      "supplierType": "artisan-direct",
-      "sourceRegion": "Odisha tribal artisan groups (Mayurbhanj)",
-      "estimatedCost": 420,
-      "moq": 20,
-      "leadTimeDays": 14,
-      "notes": "CSR story for investor deck — livelihood impact"
+      "productName": "K9 Wireless Clip-on Mini Lapel Microphone",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 530.85,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: BSB274HD1003. Place order on baapstore.com when received."
     },
     {
       "productId": 12,
-      "productName": "Natural Loofah Kitchen Sponge (6 Pack)",
-      "supplierType": "indiamart-wholesale",
-      "sourceRegion": "Tamil Nadu / Karnataka loofah growers",
-      "estimatedCost": 120,
-      "moq": 100,
-      "leadTimeDays": 5,
-      "notes": "Low AOV add-on — use for cart upsell / free gift above ₹999"
+      "productName": "Astronaut Galaxy Projector & Night Light",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 487.59,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: BSB274HD1005. Place order on baapstore.com when received."
+    },
+    {
+      "productId": 13,
+      "productName": "3 in 1 Foldable Wireless Charging Station",
+      "supplierType": "baapstore-dropship",
+      "sourceRegion": "BaapStore Warehouse, India",
+      "estimatedCost": 442.37,
+      "moq": 1,
+      "leadTimeDays": 3,
+      "notes": "Dropship SKU: AL355101229. Place order on baapstore.com when received."
     }
   ]
 }

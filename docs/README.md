@@ -1,6 +1,6 @@
-﻿# Tinyexports Documentation Hub
+﻿# Inovistics Documentation Hub
 
-Welcome. This folder contains everything you need to **understand, run, and pitch** your Tinyexports e-commerce business in India.
+Welcome. This folder contains everything you need to **understand, run, and pitch** your Inovistics e-commerce business in India.
 
 ---
 
@@ -18,7 +18,7 @@ Welcome. This folder contains everything you need to **understand, run, and pitc
 
 ## Your Business in One Sentence
 
-**Tinyexports** is a curated D2C eco-friendly lifestyle brand for India — selling sustainable home, kitchen, and office products sourced from Indian artisans and ethical manufacturers, delivered nationwide with UPI/COD.
+**Inovistics** is a curated D2C eco-friendly lifestyle brand for India — selling sustainable home, kitchen, and office products sourced from Indian artisans and ethical manufacturers, delivered nationwide with UPI/COD.
 
 ---
 

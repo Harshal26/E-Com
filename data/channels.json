@@ -1,15 +1,15 @@
-{
+﻿{
   "channels": [
     {
-      "id": "tinyexports",
-      "name": "Tinyexports.in",
+      "id": "inovistics",
+      "name": "inovistics.com",
       "type": "own",
       "commissionRate": 0,
       "gatewayFee": 0.02
     },
     {
       "id": "shopify",
-      "name": "Shopify Store (shop.tinyexports.in)",
+      "name": "Shopify Store (shop.inovistics.com)",
       "type": "sales_engine",
       "commissionRate": 0.02,
       "gatewayFee": 0.02

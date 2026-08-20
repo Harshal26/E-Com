@@ -1,13 +1,13 @@
 /* =============================================
-   Tinyexports — Core Application Logic
+   Inovistics — Core Application Logic
    Indian E-Commerce Marketplace Theme
    Cart, Products, Search, Filters, UI, Theme
    ============================================= */
 
 // ---- State ----
 let productsData = null;
-let cart = JSON.parse(localStorage.getItem('Tinyexports_cart')) || [];
-let wishlist = JSON.parse(localStorage.getItem('Tinyexports_wishlist')) || [];
+let cart = JSON.parse(localStorage.getItem('Inovistics_cart')) || [];
+let wishlist = JSON.parse(localStorage.getItem('Inovistics_wishlist')) || [];
 
 const STORE_CONFIG = {
   freeShippingThreshold: 999,
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 // ========================================
 
 function initThemeToggle() {
-  const savedTheme = localStorage.getItem('Tinyexports_theme') || 'light';
+  const savedTheme = localStorage.getItem('Inovistics_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
@@ -70,7 +70,7 @@ function initThemeToggle() {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('Tinyexports_theme', next);
+    localStorage.setItem('Inovistics_theme', next);
     updateThemeIcon(next);
   });
 }
@@ -196,8 +196,8 @@ async function loadProducts() {
   }
 
   // Fallback: products.js loaded before app.js (works without a server)
-  if (window.Tinyexports_PRODUCTS) {
-    productsData = window.Tinyexports_PRODUCTS;
+  if (window.Inovistics_PRODUCTS) {
+    productsData = window.Inovistics_PRODUCTS;
     return;
   }
 
@@ -348,7 +348,7 @@ function updateCartQty(productId, newQty) {
 }
 
 function saveCart() {
-  localStorage.setItem('Tinyexports_cart', JSON.stringify(cart));
+  localStorage.setItem('Inovistics_cart', JSON.stringify(cart));
 }
 
 function updateCartBadge() {
@@ -410,7 +410,7 @@ function toggleWishlist(productId) {
     wishlist.push(productId);
     showToast('Added to wishlist ♥', 'success');
   }
-  localStorage.setItem('Tinyexports_wishlist', JSON.stringify(wishlist));
+  localStorage.setItem('Inovistics_wishlist', JSON.stringify(wishlist));
   
   document.querySelectorAll(`.product-card-wishlist[data-id="${productId}"]`).forEach(btn => {
     btn.classList.toggle('active', wishlist.includes(productId));
@@ -488,7 +488,7 @@ function createProductCard(product) {
     <div class="product-card reveal" data-id="${product.id}">
       <div class="product-card-image">
         <img src="${base}${product.image}" alt="${product.name}" loading="lazy"
-             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--bg-secondary);&quot;>🌿</div>';">
+             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--bg-secondary);&quot;>📦</div>';">
         <span class="product-card-badge ${badgeClass}">${product.badgeText}</span>
         <button class="product-card-wishlist ${isWished ? 'active' : ''}" data-id="${product.id}" onclick="event.stopPropagation(); toggleWishlist(${product.id})">
           ${isWished ? '♥' : '♡'}
@@ -719,13 +719,13 @@ function initProductDetail() {
     return;
   }
 
-  document.title = `${product.name} — Tinyexports`;
+  document.title = `${product.name} — Inovistics`;
 
   document.getElementById('productDetailContent').innerHTML = `
     <div class="product-gallery">
       <div class="product-gallery-main">
         <img src="${getBasePath()}${product.image}" alt="${product.name}" id="mainProductImage"
-             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;background:var(--bg-secondary);&quot;>🌿</div>';">
+             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;background:var(--bg-secondary);&quot;>📦</div>';">
       </div>
     </div>
     <div class="product-info">
@@ -833,7 +833,7 @@ function renderCart() {
     <div class="cart-item">
       <div class="cart-item-image">
         <img src="${getBasePath()}${item.image}" alt="${item.name}"
-             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1rem;background:var(--bg-secondary);&quot;>🌿</div>';">
+             onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1rem;background:var(--bg-secondary);&quot;>📦</div>';">
       </div>
       <div class="cart-item-details">
         <h4 class="cart-item-title">${item.name}</h4>
@@ -942,9 +942,9 @@ function initCheckout() {
       status: paymentMethod === 'cod' ? 'COD Confirmation Needed' : 'Payment Link Pending'
     };
 
-    const savedOrders = JSON.parse(localStorage.getItem('Tinyexports_orders') || '[]');
+    const savedOrders = JSON.parse(localStorage.getItem('Inovistics_orders') || '[]');
     savedOrders.unshift(order);
-    localStorage.setItem('Tinyexports_orders', JSON.stringify(savedOrders));
+    localStorage.setItem('Inovistics_orders', JSON.stringify(savedOrders));
 
     showToast(`Order ${orderId} placed successfully! 🎉`, 'success');
     cart = [];
@@ -978,7 +978,7 @@ function renderCheckoutSummary(paymentMethod) {
     ${cart.map(item => `
       <div style="display:flex; gap:0.75rem; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border-light);">
         <div style="width:48px;height:48px;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
-          <img src="${getBasePath()}${item.image}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.outerHTML='🌿'">
+          <img src="${getBasePath()}${item.image}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.outerHTML='📦'">
         </div>
         <div style="flex:1;">
           <div style="font-size:var(--text-sm);font-weight:500;">${item.name}</div>

@@ -1,4 +1,4 @@
-﻿# Tinyexports Product & Operations Guide
+﻿# Inovistics Product & Operations Guide
 
 End-to-end documentation: how products are sourced, how orders flow, who your partners are, and what happens at each step.
 
@@ -23,7 +23,7 @@ End-to-end documentation: how products are sourced, how orders flow, who your pa
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        CUSTOMER                                  │
-│              (Phone / Laptop — Tinyexports.in)                    │
+│              (Phone / Laptop — inovistics.com)                    │
 └───────────────────────────┬─────────────────────────────────────┘
                             │
                             ▼
@@ -170,7 +170,7 @@ NEW ORDER CHECKLIST
 
 ## 4. Where Products Come From
 
-Tinyexports uses a **curated inventory model** — you buy products upfront from suppliers, store them, and ship when customers order.
+Inovistics uses a **curated inventory model** — you buy products upfront from suppliers, store them, and ship when customers order.
 
 ### Sourcing model (3 types)
 
@@ -425,4 +425,4 @@ Use these statuses consistently in admin and customer communication.
 
 ---
 
-*This document is the source of truth for Tinyexports operations. Update when you connect Razorpay, Shiprocket, or migrate to Shopify.*
+*This document is the source of truth for Inovistics operations. Update when you connect Razorpay, Shiprocket, or migrate to Shopify.*

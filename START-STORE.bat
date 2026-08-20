@@ -1,10 +1,10 @@
 ﻿@echo off
-title Tinyexports Local Server
+title Inovistics Local Server
 cd /d "%~dp0"
 
 echo.
 echo  ========================================
-echo   Tinyexports - Starting local server...
+echo   Inovistics - Starting local server...
 echo  ========================================
 echo.
 echo  Keep this window OPEN while browsing.

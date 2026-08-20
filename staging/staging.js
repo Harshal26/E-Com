@@ -1,5 +1,5 @@
-/* ============================================
-   Tinyexports — Staging JS
+﻿/* ============================================
+   Inovistics — Staging JS
    Self-contained: All logic for staging pages
    ============================================ */
 

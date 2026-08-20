@@ -1,4 +1,4 @@
-﻿# Tinyexports — AI Agent Instructions
+# Inovistics — AI Agent Instructions
 
 This file tells **Cursor, Antigravity, Codex, and any other AI** how to help with this project.
 
@@ -6,7 +6,7 @@ This file tells **Cursor, Antigravity, Codex, and any other AI** how to help wit
 
 ## Project Overview
 
-**Tinyexports** is an India-focused D2C e-commerce business selling curated eco-friendly home, kitchen, office, and lifestyle products. The codebase is a static HTML/CSS/JS storefront with admin tools — currently a **pre-launch MVP** (demo orders in localStorage).
+**Inovistics** (registered as **Inovistics Global Solutions**, an HES Group Enterprise) is an India-focused D2C e-commerce business selling curated kitchen, electronics, and lifestyle products. Tagline: *Intelligent Systems. Global Commerce.* The codebase is a static HTML/CSS/JS storefront with admin tools — currently a **pre-launch MVP** (demo orders in localStorage).
 
 ---
 
@@ -98,7 +98,7 @@ Located at: `.cursor/skills/india-ecommerce-expert/SKILL.md`
 
 - Do not commit `.env` or API keys
 - Do not present fake review data as real in investor materials
-- Do not recommend selling electronics (SKU #6) without BIS compliance
+- Do not recommend selling electronics without BIS compliance research
 - Do not force Shopify migration — present both paths
 - Do not create git commits unless user asks
 
@@ -106,10 +106,11 @@ Located at: `.cursor/skills/india-ecommerce-expert/SKILL.md`
 
 ## Brand Voice
 
-- Warm, eco-conscious, premium but accessible
-- "Made in India" and artisan stories where true
-- Avoid greenwashing — only claim sustainability with evidence
-- Emoji sparingly in customer-facing copy (🌿 ✅ — ok; not excessive)
+- Professional, innovative, premium and globally-minded
+- "Intelligent Systems. Global Commerce." as the core identity
+- Emphasize quality, technology, and smart solutions
+- "Made in India" and global commerce positioning where relevant
+- Emoji sparingly in customer-facing copy (✅ 🚀 — ok; not excessive)
 
 ---
 

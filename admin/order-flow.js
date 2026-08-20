@@ -1,4 +1,4 @@
-const OrderFlowEngine = {
+﻿const OrderFlowEngine = {
   getChannels: async () => {
     try {
       const res = await fetch('../data/channels.json');
@@ -90,11 +90,11 @@ const OrderFlowEngine = {
   },
 
   updateOrderStatus: (orderId, newStatus) => {
-    let orders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
+    let orders = JSON.parse(localStorage.getItem('inovistics_orders') || '[]');
     let order = orders.find(o => o.id === orderId);
     if (order) {
       order.status = newStatus;
-      localStorage.setItem('tinyexports_orders', JSON.stringify(orders));
+      localStorage.setItem('inovistics_orders', JSON.stringify(orders));
       return true;
     }
     return false;

@@ -1,13 +1,15 @@
 {
   "brand": {
-    "name": "Tinyexports",
-    "tagline": "India's trusted marketplace for premium eco-friendly home, kitchen & lifestyle products",
+    "name": "Inovistics",
+    "tagline": "Intelligent Systems. Global Commerce.",
+    "subtitle": "An HES Group Enterprise",
+    "registeredName": "Inovistics Global Solutions",
     "founded": "2024",
     "headquarters": "New Delhi, India",
-    "website": "https://Tinyexports.in",
-    "email": "hello@Tinyexports.in",
+    "website": "https://inovistics.com",
+    "email": "hello@inovistics.com",
     "whatsapp": "919999999999",
-    "instagram": "@tinyexports"
+    "instagram": "@inovistics"
   },
   "businessModel": {
     "type": "D2C curated marketplace",
@@ -15,12 +17,12 @@
     "revenueStreams": [
       "Product sales (primary)",
       "Bundle upsells",
-      "Future: subscription eco-box (Phase 3)"
+      "Future: subscription box (Phase 3)"
     ],
     "targetCustomer": {
       "age": "25–45",
       "location": "Tier 1 & 2 Indian cities",
-      "profile": "Urban professionals, eco-conscious families, gift buyers",
+      "profile": "Urban professionals, tech-savvy buyers, home & kitchen enthusiasts",
       "averageOrderValue": 1200,
       "currency": "INR"
     }
@@ -69,7 +71,7 @@
       "Shipping policy (pages/shipping.html)"
     ],
     "recommended": [
-      "Trademark filing for Tinyexports",
+      "Trademark filing for Inovistics",
       "Product liability insurance",
       "MSME Udyam registration",
       "Startup India recognition (if eligible)"

@@ -1,4 +1,4 @@
-/* ============================================
+﻿/* ============================================
    Research & Calculator Tool Logic
    ============================================ */
 
@@ -60,14 +60,14 @@ function saveResearch() {
   sliders.forEach(s => total += parseInt(s.value));
 
   // Load saved
-  const saved = JSON.parse(localStorage.getItem('Tinyexports_research') || '[]');
+  const saved = JSON.parse(localStorage.getItem('Inovistics_research') || '[]');
   saved.unshift({
     name,
     score: total,
     date: new Date().toLocaleDateString('en-IN'),
     id: Date.now()
   });
-  localStorage.setItem('Tinyexports_research', JSON.stringify(saved));
+  localStorage.setItem('Inovistics_research', JSON.stringify(saved));
 
   renderSavedResearch();
   showToolToast(`💾 Research saved for "${name}" (Score: ${total}/100)`);
@@ -77,7 +77,7 @@ function renderSavedResearch() {
   const container = document.getElementById('savedResearch');
   if (!container) return;
 
-  const saved = JSON.parse(localStorage.getItem('Tinyexports_research') || '[]');
+  const saved = JSON.parse(localStorage.getItem('Inovistics_research') || '[]');
 
   if (saved.length === 0) {
     container.innerHTML = '<p style="color:var(--text-muted); font-size:var(--text-sm);">No saved research yet.</p>';
@@ -102,9 +102,9 @@ function renderSavedResearch() {
 }
 
 function deleteResearch(id) {
-  let saved = JSON.parse(localStorage.getItem('Tinyexports_research') || '[]');
+  let saved = JSON.parse(localStorage.getItem('Inovistics_research') || '[]');
   saved = saved.filter(item => item.id !== id);
-  localStorage.setItem('Tinyexports_research', JSON.stringify(saved));
+  localStorage.setItem('Inovistics_research', JSON.stringify(saved));
   renderSavedResearch();
 }
 

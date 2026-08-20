@@ -1,6 +1,6 @@
-# 🛒 Shopify Store Setup & CSV Import Guide — Tinyexports
+﻿# 🛒 Shopify Store Setup & CSV Import Guide — Inovistics
 
-> **Target Store:** `shop.tinyexports.in` (or your `yourstorename.myshopify.com` temporary domain)  
+> **Target Store:** `shop.inovistics.com` (or your `yourstorename.myshopify.com` temporary domain)  
 > **Source CSV:** [`data/shopify-products.csv`](file:///e:/Projects/E-com/data/shopify-products.csv)
 
 ---
@@ -70,18 +70,18 @@ Go to **Products** ➔ **Collections** ➔ **Create collection**:
 
 ---
 
-## 🌐 Step 5: Custom Sub-domain Mapping (`shop.tinyexports.in`)
+## 🌐 Step 5: Custom Sub-domain Mapping (`shop.inovistics.com`)
 
 1. In Shopify Admin, go to **Settings** ➔ **Domains** ➔ **Connect existing domain**.
-2. Enter `shop.tinyexports.in`.
+2. Enter `shop.inovistics.com`.
 3. In your Domain Registrar (Godaddy / Hostinger / Namecheap / Cloudflare DNS):
    * **CNAME Record:** Name: `shop` | Target: `shops.myshopify.com`
 4. Click **Verify connection** in Shopify.
 
 ---
 
-## 🔄 Step 6: Post-Purchase Customer Redirection (Shopify ➔ Tinyexports.in)
+## 🔄 Step 6: Post-Purchase Customer Redirection (Shopify ➔ inovistics.com)
 
 Place physical unboxing thank-you cards inside every parcel to migrate 2nd-time buyers to your main website at **0% commission**:
-* Code: `DIRECT150` (₹150 OFF + Free Shipping on `tinyexports.in`).
+* Code: `DIRECT150` (₹150 OFF + Free Shipping on `inovistics.com`).
 * See full redirection playbook: [`docs/shopify-to-direct-funnel-strategy.md`](file:///e:/Projects/E-com/docs/shopify-to-direct-funnel-strategy.md).

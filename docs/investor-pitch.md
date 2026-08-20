@@ -1,4 +1,4 @@
-﻿# Tinyexports — Investor Pitch Document
+﻿# Inovistics — Investor Pitch Document
 
 > **How to use this doc:** Copy sections into slides (10–12 slides). Replace `[TBD]` placeholders with your real numbers as you launch. Numbers marked *illustrative* are targets, not current performance.
 
@@ -6,13 +6,13 @@
 
 ## Slide 1: Cover
 
-**Tinyexports**  
+**Inovistics**  
 *Making sustainable living beautiful, accessible, and affordable for India*
 
 🌿 Curated eco-friendly D2C · New Delhi · Founded 2024
 
 **Founder:** [Your Name]  
-**Contact:** hello@Tinyexports.in · [WhatsApp]  
+**Contact:** hello@inovistics.com · [WhatsApp]  
 **Ask:** [₹XX Lakhs seed / Bootstrap — choose one]
 
 ---
@@ -33,7 +33,7 @@ India generates **3.5 million tonnes of plastic waste annually**. Urban househol
 
 ## Slide 3: The Solution
 
-**Tinyexports** is a curated D2C brand for premium eco-friendly home, kitchen, and lifestyle products — sourced from **Indian artisans and ethical manufacturers**, delivered nationwide.
+**Inovistics** is a curated D2C brand for premium eco-friendly home, kitchen, and lifestyle products — sourced from **Indian artisans and ethical manufacturers**, delivered nationwide.
 
 | What we sell | Why it wins |
 |--------------|-------------|
@@ -86,7 +86,7 @@ India generates **3.5 million tonnes of plastic waste annually**. Urban househol
 ## Slide 6: Business Model
 
 ```
-Customer → Tinyexports.in → Payment (UPI/Card/COD) → Shiprocket → Customer
+Customer → inovistics.com → Payment (UPI/Card/COD) → Shiprocket → Customer
                 ↑
          Inventory (buy from suppliers/artisans)
 ```
@@ -154,7 +154,7 @@ Customer → Tinyexports.in → Payment (UPI/Card/COD) → Shiprocket → Custom
 
 ## Slide 9: Competition
 
-| | Brown Living | Amala Earth | Amazon | **Tinyexports** |
+| | Brown Living | Amala Earth | Amazon | **Inovistics** |
 |---|:---:|:---:|:---:|:---:|
 | Curated catalog | ✅ | ✅ | ❌ | ✅ |
 | Premium UX | ✅ | ⚠️ | ✅ | ✅ |
@@ -220,9 +220,9 @@ Customer → Tinyexports.in → Payment (UPI/Card/COD) → Shiprocket → Custom
 - **Artisan network** — sourcing stories competitors can't copy quickly
 
 ### The ask
-> We are raising **₹[XX] Lakhs** to launch Tinyexports nationally, prove **500 orders/month by Month 6**, and become India's most trusted curated eco lifestyle brand.
+> We are raising **₹[XX] Lakhs** to launch Inovistics nationally, prove **500 orders/month by Month 6**, and become India's most trusted curated eco lifestyle brand.
 
-**Contact:** [Your Name] · hello@Tinyexports.in · [LinkedIn] · [Phone]
+**Contact:** [Your Name] · hello@inovistics.com · [LinkedIn] · [Phone]
 
 ---
 

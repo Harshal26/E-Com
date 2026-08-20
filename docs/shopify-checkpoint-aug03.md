@@ -1,4 +1,4 @@
-# 🛒 Tinyexports — Shopify Store Setup Checkpoint
+﻿# 🛒 Inovistics — Shopify Store Setup Checkpoint
 # Saved: August 3, 2026, 1:03 AM IST
 
 > Resume from this point to build the Shopify store. Everything below is decided and ready to execute.
@@ -11,7 +11,7 @@
 - [x] Product catalog finalized — 6 Batch 1 SKUs selected
 - [x] Pricing, margins, and GST/HSN codes locked
 - [x] Supplier sourcing map complete
-- [x] Dual-channel strategy decided (Shopify = Sales, Tinyexports.in = Brand)
+- [x] Dual-channel strategy decided (Shopify = Sales, inovistics.com = Brand)
 - [x] Budget confirmed (~₹65K-75K)
 - [x] Shopify account created (user confirmed)
 - [x] Implementation plan created and reviewed

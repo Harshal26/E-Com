@@ -1,4 +1,4 @@
-﻿# Tinyexports Reference — Quick Decision Trees
+﻿# Inovistics Reference — Quick Decision Trees
 
 ## Should I add this product?
 

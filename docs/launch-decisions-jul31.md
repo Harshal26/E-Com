@@ -1,4 +1,4 @@
-# Tinyexports — Launch Decisions (July 31, 2026)
+﻿# Inovistics — Launch Decisions (July 31, 2026)
 
 Key decisions made during strategy session. Reference this in future conversations.
 
@@ -7,7 +7,7 @@ Key decisions made during strategy session. Reference this in future conversatio
 ## Strategy: Dual Channel
 
 - **Shopify** = Sales engine (start selling Day 1)
-- **Tinyexports.in** = Brand hub (build in parallel, take direct orders later)
+- **inovistics.com** = Brand hub (build in parallel, take direct orders later)
 - Gradually shift traffic from Shopify → own website (Month 4+)
 - NOT using n8n (explored only)
 - NOT doing dropshipping — building own brand with curated inventory

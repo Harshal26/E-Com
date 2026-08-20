@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Command Center — Tinyexports</title>
+  <title>Command Center — Inovistics</title>
   <link rel="stylesheet" href="../index.css">
   <link rel="stylesheet" href="admin.css?v=4">
   <style>
     /* ===== Channel Badges ===== */
     .channel-badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-weight: 600; }
-    .channel-tinyexports { background: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.2); }
+    .channel-inovistics { background: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.2); }
     .channel-amazon { background: rgba(249, 115, 22, 0.1); color: #ea580c; border: 1px solid rgba(249, 115, 22, 0.2); }
     .channel-flipkart { background: rgba(59, 130, 246, 0.1); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.2); }
 
@@ -281,7 +281,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
       <div class="admin-sidebar-header">
-        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Tinyexports</span></a>
+        <a href="../index.html" class="logo"><span class="logo-icon">📦</span><span>Inovistics</span></a>
         <span class="admin-label">Admin</span>
       </div>
       <nav class="admin-nav">
@@ -408,17 +408,17 @@
 
     // Category emoji mapping
     const categoryEmoji = {
-      kitchen: '🍃', home: '🏡', office: '💼', lifestyle: '🌿'
+      kitchen: '🍳', electronics: '⚡'
     };
     // Product ID → emoji fallback
     const productEmojis = {
-      1: '🥢', 2: '🍶', 3: '🗃️', 4: '🥥', 5: '🧘', 6: '🔌',
-      7: '🧶', 8: '🌿', 9: '🐝', 10: '💻', 11: '🧺', 12: '🧽'
+      1: '📦', 2: '🍶', 3: '🧼', 4: '🚰', 5: '📦', 6: '🍽️',
+      7: '🪼', 8: '💡', 9: '🖨️', 10: '💨', 11: '🎙️', 12: '🧑‍🚀', 13: '🔌'
     };
 
     document.addEventListener('DOMContentLoaded', async () => {
       channelsConfig = await OrderFlowEngine.getChannels();
-      allOrders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
+      allOrders = JSON.parse(localStorage.getItem('inovistics_orders') || '[]');
 
       // Load products catalog
       try {
@@ -928,7 +928,7 @@
       });
 
       const renderCard = (order) => {
-        let badgeClass = 'channel-tinyexports', channelName = 'Tinyexports';
+        let badgeClass = 'channel-inovistics', channelName = 'Inovistics';
         if (order.channel === 'amazon') { badgeClass = 'channel-amazon'; channelName = 'Amazon'; }
         if (order.channel === 'flipkart') { badgeClass = 'channel-flipkart'; channelName = 'Flipkart'; }
         return `
@@ -988,7 +988,7 @@
       if (newStatus && orderId) {
         const success = OrderFlowEngine.updateOrderStatus(orderId, newStatus);
         if (success) {
-          allOrders = JSON.parse(localStorage.getItem('tinyexports_orders') || '[]');
+          allOrders = JSON.parse(localStorage.getItem('inovistics_orders') || '[]');
           renderOverview();
         }
       }
